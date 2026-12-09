@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Pirata";
+  src: url("./assets/fonts/Pirata.ttf");
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -17,4 +22,8 @@
 body {
   background-color: var(--sea-blue);
   color: var(--parchment);
+}
+
+h1 {
+  font-family: "Pirata";
 }
