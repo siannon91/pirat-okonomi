@@ -3,3 +3,18 @@
   margin: 0;
   padding: 0;
 }
+
+:root {
+  --sea-blue: #0b2545;
+  --parchment: #f1e0b8;
+  --parchment-dark: #dcc590;
+  --wood: #5a3a1e;
+  --wood-dark: #3b2412;
+  --gold: #c9962b;
+  --ink: #2b1a0d;
+}
+
+body {
+  background-color: var(--sea-blue);
+  color: var(--parchment);
+}
