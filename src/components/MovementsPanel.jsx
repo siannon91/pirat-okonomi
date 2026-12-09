@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { getToday } from '../utils/dates'
 
 function MovementsPanel({ movements, onAdd }) {
     const [type, setType] = useState('expense')
+    const [account, setAccount] = useState('card')
+    const [date, setDate] = useState(getToday())
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
 
@@ -10,6 +13,8 @@ function MovementsPanel({ movements, onAdd }) {
         onAdd({
             id: Date.now(),
             type: type,
+            account: account,
+            date: date,
             amount: Number(amount),
             description: description.trim(),
         })
@@ -26,6 +31,16 @@ function MovementsPanel({ movements, onAdd }) {
                     <option value="expense">Utgift</option>
                     <option value="income">Inntekt</option>
                 </select>
+                <select value={account} onChange={(event) => setAccount(event.target.value)}>
+                    <option value="card">Kort (dobloner)</option>
+                    <option value="cash">Kontanter (gullbarrer)</option>
+                </select>
+                <input
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(event) => setDate(event.target.value)}
+                />
                 <input
                     type="number"
                     min="0.01"
@@ -47,8 +62,9 @@ function MovementsPanel({ movements, onAdd }) {
             <ul>
                 {movements.map((movement) => (
                     <li key={movement.id}>
-                        {movement.type === 'expense' ? '-' : '+'}
-                        {movement.amount} {movement.description}
+                        {movement.date} {movement.type === 'expense' ? '-' : '+'}
+                        {movement.amount} {movement.account === 'card' ? 'Kort' : 'Kontanter'}{' '}
+                        {movement.description}
                     </li>
                 ))}
             </ul>
