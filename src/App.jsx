@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Header from './components/Header'
 import GameScreen from './components/GameScreen'
 import MovementsPanel from './components/MovementsPanel'
@@ -6,10 +7,19 @@ import Logbook from './components/Logbook'
 import Onboarding from './components/OnBoarding'
 
 function App() {
-  const hasProfile = false
+  const [profile, setProfile] = useState(() => {
+    const saved = localStorage.getItem('pirat-okonomi-profile')
+    return saved ? JSON.parse(saved) : null
+  })
 
-  if (!hasProfile) {
-    return <Onboarding />
+  function handleOnboardingDone(nickname) {
+    const newProfile = { nickname }
+    localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
+    setProfile(newProfile)
+  }
+
+  if (!profile) {
+    return <Onboarding onDone={handleOnboardingDone} />
   }
 
   return (

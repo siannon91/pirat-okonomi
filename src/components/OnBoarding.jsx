@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
-function Onboarding() {
+function Onboarding({ onDone }) {
     const [nickname, setNickname] = useState('')
 
     function handleSubmit(event) {
         event.preventDefault()
-        console.log(nickname)
+        if (nickname.trim() === '') return
+        onDone(nickname.trim())
     }
 
     return (
