@@ -35,7 +35,7 @@ function PathMap({ monthId, today, selectedDate, onSelectDay }) {
                 })}
             </div>
             <p>Du er her: {today}</p>
-            <p>Valgt dag: {selectedDate}</p>
+            <p>Valgt dag: {selectedDate || 'Ingen'}</p>
         </section>
     )
 }

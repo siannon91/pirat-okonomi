@@ -4,7 +4,7 @@ import GameScreen from './components/GameScreen'
 import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
-import Onboarding from './components/OnBoarding'
+import OnBoarding from './components/OnBoarding'
 import { getToday, addDays } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
@@ -73,11 +73,13 @@ function App() {
   }
 
   const today = simulatedDate || getToday()
-  const shownDate = selectedDate || today
   const monthEntries = movements
     .filter((movement) => movement.date.slice(0, 7) === today.slice(0, 7))
     .filter((movement) => movement.date <= today)
     .sort((a, b) => a.date.localeCompare(b.date))
+  const logbookEntries = selectedDate
+    ? movements.filter((movement) => movement.date === selectedDate)
+    : monthEntries
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
@@ -96,6 +98,10 @@ function App() {
     localStorage.removeItem('pirat-okonomi-sim-date')
     setSimulatedDate(null)
     setSelectedDate(null)
+  }
+
+  function handleSelectDay(dateString) {
+    setSelectedDate(dateString === selectedDate ? null : dateString)
   }
 
   return (
@@ -124,12 +130,12 @@ function App() {
         <PathMap
           monthId={today.slice(0, 7)}
           today={today}
-          selectedDate={shownDate}
-          onSelectDay={setSelectedDate}
+          selectedDate={selectedDate}
+          onSelectDay={handleSelectDay}
         />
       </div>
       <div className="area-logbook">
-        <Logbook entries={monthEntries} selectedDate={shownDate} />
+        <Logbook entries={logbookEntries} selectedDate={selectedDate} />
       </div>
       <DemoControls
         today={today}
