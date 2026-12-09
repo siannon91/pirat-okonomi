@@ -55,6 +55,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
 
     }
 
+    const accountNames = { card: 'Kort', cash: 'Kontanter' }
 
     return (
         <aside>
@@ -64,10 +65,20 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                 <select value={type} onChange={(event) => setType(event.target.value)}>
                     <option value="expense">Utgift</option>
                     <option value="income">Inntekt</option>
+                    <option value="transfer">Overføring</option>
                 </select>
                 <select value={account} onChange={(event) => setAccount(event.target.value)}>
-                    <option value="card">Kort (dobloner)</option>
-                    <option value="cash">Kontanter (gullbarrer)</option>
+                    {type === 'transfer' ? (
+                        <>
+                            <option value="card">Kort → Kontanter</option>
+                            <option value="cash">Kontanter → Kort</option>
+                        </>
+                    ) : (
+                        <>
+                            <option value="card">Kort (dobloner)</option>
+                            <option value="cash">Kontanter (gullbarrer)</option>
+                        </>
+                    )}
                 </select>
                 <input
                     type="date"
@@ -103,8 +114,12 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
             <ul>
                 {movements.map((movement) => (
                     <li key={movement.id}>
-                        {movement.date} {movement.type === 'expense' ? '-' : '+'}
-                        {movement.amount} {movement.account === 'card' ? 'Kort' : 'Kontanter'}{' '}
+                        {movement.date}{' '}
+                        {movement.type === 'transfer'
+                            ? `${accountNames[movement.account]} →
+                                ${accountNames[movement.account === 'card' ? 'cash' : 'card']} ${movement.amount}`
+                            : `${movement.type === 'expense' ? '-' :
+                                '+'}${movement.amount} ${accountNames[movement.account]}`}{' '}
                         {movement.description}{' '}
                         <button
                             type="button"
