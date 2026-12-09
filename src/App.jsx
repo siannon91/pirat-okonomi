@@ -12,10 +12,9 @@ function App() {
     return saved ? JSON.parse(saved) : null
   })
 
-  function handleOnboardingDone(nickname) {
-    const newProfile = { nickname }
-    localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
-    setProfile(newProfile)
+  function handleOnboardingDone(data) {
+    localStorage.setItem('pirat-okonomi-profile', JSON.stringify(data))
+    setProfile(data)
   }
 
   if (!profile) {
