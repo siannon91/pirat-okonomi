@@ -5,8 +5,8 @@ function GameScreen({ card, cash }) {
                 <p>Her kommer skipet</p>
             </div>
             <div>
-                <p>Dobloner: {card}</p>
-                <p>Gullbarrer: {cash}</p>
+                <p>Dobloner: {card.toFixed(2)}</p>
+                <p>Gullbarrer: {cash.toFixed(2)}</p>
             </div>
         </section>
     )

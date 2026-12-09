@@ -5,6 +5,8 @@ import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
 import Onboarding from './components/OnBoarding'
+import { getToday } from './utils/dates'
+import { calculateBalance } from './utils/balances'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -32,6 +34,10 @@ function App() {
     return <Onboarding onDone={handleOnboardingDone} />
   }
 
+  const today = getToday()
+  const card = calculateBalance(profile.startCard, movements, 'card', today)
+  const cash = calculateBalance(profile.startCash, movements, 'cash', today)
+
   return (
     <div className="app">
       <div className="area-header">
@@ -41,7 +47,7 @@ function App() {
         <MovementsPanel movements={movements} onAdd={handleAddMovement} />
       </div>
       <div className="area-game">
-        <GameScreen card={profile.startCard} cash={profile.startCash} />
+        <GameScreen card={card} cash={cash} />
       </div>
       <div className="area-map">
         <PathMap />
