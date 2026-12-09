@@ -5,16 +5,19 @@ function Onboarding({ onDone }) {
     const [goal, setGoal] = useState('')
     const [startCard, setStartCard] = useState('')
     const [startCash, setStartCash] = useState('')
+    const [monthGoal, setMonthGoal] = useState('')
 
     function handleSubmit(event) {
         event.preventDefault()
         if (nickname.trim() === '') return
         if (Number(goal) <= 0) return
+        if (Number(monthGoal) <= 0) return
         onDone({
             nickname: nickname.trim(),
             goal: Number(goal),
             startCard: Number(startCard),
             startCash: Number(startCash),
+            monthGoal: Number(monthGoal),
         })
     }
 
@@ -30,20 +33,34 @@ function Onboarding({ onDone }) {
                 onChange={(event) => setNickname(event.target.value)}
             />
 
-            <label htmlFor="goal">Det store byttet (hvor mye vil du spare?)</label>
+            <label htmlFor="goal">Det store byttet (hvor mye vil du spare i løpet av ett år?)</label>
             <input
                 id="goal"
                 type="number"
-                min="0"
+                min="0.01"
+                step="0.01"
+                required
                 value={goal}
                 onChange={(event) => setGoal(event.target.value)}
+            />
+
+            <label htmlFor="monthGoal">Månedens mål (hvor mye vil du spare denne måneden?)</label>
+            <input
+                id="monthGoal"
+                type="number"
+                min="0.01"
+                step="0.01"
+                required
+                value={monthGoal}
+                onChange={(event) => setMonthGoal(event.target.value)}
             />
 
             <label htmlFor="startCard">Dobloner på kortet nå</label>
             <input
                 id="startCard"
                 type="number"
-                min="0"
+                min="0.01"
+                step="0.01"
                 value={startCard}
                 onChange={(event) => setStartCard(event.target.value)}
             />
@@ -52,7 +69,8 @@ function Onboarding({ onDone }) {
             <input
                 id="startCash"
                 type="number"
-                min="0"
+                min="0.01"
+                step="0.01"
                 value={startCash}
                 onChange={(event) => setStartCash(event.target.value)}
             />
