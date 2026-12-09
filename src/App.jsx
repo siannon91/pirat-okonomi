@@ -11,6 +11,17 @@ function App() {
     const saved = localStorage.getItem('pirat-okonomi-profile')
     return saved ? JSON.parse(saved) : null
   })
+  const [movements, setMovements] = useState(() => {
+    const saved = localStorage.getItem('pirat-okonomi-movements')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  function handleAddMovement(movement) {
+    const newMovements = [...movements, movement]
+    localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
+    setMovements(newMovements)
+  }
+
 
   function handleOnboardingDone(data) {
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(data))
@@ -27,7 +38,7 @@ function App() {
         <Header nickname={profile.nickname} />
       </div>
       <div className="area-movements">
-        <MovementsPanel />
+        <MovementsPanel movements={movements} onAdd={handleAddMovement} />
       </div>
       <div className="area-game">
         <GameScreen card={profile.startCard} cash={profile.startCash} />
