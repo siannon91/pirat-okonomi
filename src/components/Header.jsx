@@ -1,6 +1,4 @@
-function Header() {
-    const nickname = 'Pirat'
-
+function Header({ nickname }) {
     return (
         <header>
           <h1>Pirat-økonomi</h1>
