@@ -8,6 +8,7 @@ import Onboarding from './components/OnBoarding'
 import { getToday, addDays } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
+import { calculateMonthSavings } from './utils/savings'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -74,6 +75,9 @@ function App() {
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
+  const monthSavings = currentMonth
+    ? calculateMonthSavings(movements, currentMonth.id, today)
+    : 0
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -105,6 +109,7 @@ function App() {
           card={card}
           cash={cash}
           monthGoal={currentMonth ? currentMonth.goal : null}
+          monthSavings={monthSavings}
         />
       </div>
       <div className="area-map">

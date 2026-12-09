@@ -1,4 +1,4 @@
-function GameScreen({ card, cash, monthGoal }) {
+function GameScreen({ card, cash, monthGoal, monthSavings }) {
     return (
         <section>
             <div>
@@ -7,7 +7,12 @@ function GameScreen({ card, cash, monthGoal }) {
             <div>
                 <p>Dobloner: {card.toFixed(2)}</p>
                 <p>Gullbarrer: {cash.toFixed(2)}</p>
-                {monthGoal !== null && <p>Månedens mål: {monthGoal.toFixed(2)}</p>}
+                {monthGoal !== null && (
+                    <div>
+                        <p>Månedens mål: {monthGoal.toFixed(2)} / {monthGoal.toFixed(2)}</p>
+                        <progress value={Math.max(0, monthSavings)} max={monthGoal} />
+                    </div>
+                )} 
             </div>
         </section>
     )
