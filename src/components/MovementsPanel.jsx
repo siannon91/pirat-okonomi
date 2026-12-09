@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function MovementsPanel({ movements, onAdd, today }) {
+function MovementsPanel({ movements, onAdd, onDelete, today }) {
     const [type, setType] = useState('expense')
     const [account, setAccount] = useState('card')
     const [date, setDate] = useState(today)
@@ -71,7 +71,10 @@ function MovementsPanel({ movements, onAdd, today }) {
                     <li key={movement.id}>
                         {movement.date} {movement.type === 'expense' ? '-' : '+'}
                         {movement.amount} {movement.account === 'card' ? 'Kort' : 'Kontanter'}{' '}
-                        {movement.description}
+                        {movement.description}{' '}
+                        <button type="button" onClick={() => onDelete(movement.id)}>
+                            ✘
+                        </button>
                     </li>
                 ))}
             </ul>

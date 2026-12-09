@@ -29,6 +29,12 @@ function App() {
     setMovements(newMovements)
   }
 
+  function handleDeleteMovement(id) {
+    const newMovements = movements.filter((movement) =>
+      movement.id !== id)
+    localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
+    setMovements(newMovements)
+  }
 
   function handleOnboardingDone(data) {
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(data))
@@ -60,7 +66,12 @@ function App() {
         <Header nickname={profile.nickname} />
       </div>
       <div className="area-movements">
-        <MovementsPanel movements={movements} onAdd={handleAddMovement} today={today} />
+        <MovementsPanel
+          movements={movements}
+          onAdd={handleAddMovement}
+          onDelete={handleDeleteMovement}
+          today={today}
+        />
       </div>
       <div className="area-game">
         <GameScreen card={card} cash={cash} />
