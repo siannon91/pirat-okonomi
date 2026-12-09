@@ -14,13 +14,16 @@ function MovementsPanel({ movements, onAdd, today }) {
 
     function handleSubmit(event) {
         event.preventDefault()
+        const cleanDescription = description.trim()
+        const capitalized =
+            cleanDescription.charAt(0).toUpperCase() + cleanDescription.slice(1)
         onAdd({
             id: Date.now(),
             type: type,
             account: account,
             date: date,
             amount: Number(amount),
-            description: description.trim(),
+            description: capitalized,
         })
         setAmount('')
         setDescription('')
