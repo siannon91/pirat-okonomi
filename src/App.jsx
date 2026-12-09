@@ -36,6 +36,15 @@ function App() {
     setMovements(newMovements)
   }
 
+  function handleEditMovement(updated) {
+    const newMovements = movements.map((movement) =>
+      movement.id === updated.id ? updated : movement
+    )
+    localStorage.setItem('pirat-okonomi-movements',
+      JSON.stringify(newMovements))
+    setMovements(newMovements)
+    }
+
   function handleOnboardingDone(data) {
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(data))
     setProfile(data)
@@ -69,6 +78,7 @@ function App() {
         <MovementsPanel
           movements={movements}
           onAdd={handleAddMovement}
+          onEdit={handleEditMovement}
           onDelete={handleDeleteMovement}
           today={today}
         />

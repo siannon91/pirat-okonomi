@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function MovementsPanel({ movements, onAdd, onDelete, today }) {
+function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     const [type, setType] = useState('expense')
     const [account, setAccount] = useState('card')
     const [date, setDate] = useState(today)
@@ -11,23 +11,50 @@ function MovementsPanel({ movements, onAdd, onDelete, today }) {
 
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
+    const [editingId, setEditingId] = useState(null)
+
+    function resetForm() {
+        setEditingId(null)
+        setType('expense')
+        setAccount('card')
+        setDate(today)
+        setAmount('')
+        setDescription('')
+    }
+
+    function handleStartEdit(movement) {
+        setEditingId(movement.id)
+        setType(movement.type)
+        setAccount(movement.account)
+        setDate(movement.date)
+        setAmount(String(movement.amount))
+        setDescription(movement.description)
+    }
 
     function handleSubmit(event) {
         event.preventDefault()
         const cleanDescription = description.trim()
         const capitalized =
             cleanDescription.charAt(0).toUpperCase() + cleanDescription.slice(1)
-        onAdd({
-            id: Date.now(),
+        const movement = {
+            id: editingId === null ? Date.now() : editingId,
             type: type,
             account: account,
             date: date,
             amount: Number(amount),
             description: capitalized,
-        })
-        setAmount('')
-        setDescription('')
+        }
+        if (editingId === null) {
+            onAdd(movement)
+            setAmount('')
+            setDescription('')
+        } else {
+            onEdit(movement)
+            resetForm()
+        }
+
     }
+
 
     return (
         <aside>
@@ -63,7 +90,14 @@ function MovementsPanel({ movements, onAdd, onDelete, today }) {
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
                 />
-                <button type="submit">Legg til</button>
+                <button type="submit">
+                    {editingId === null ? 'Legg til' : 'Lagre endringer'}
+                </button>
+                {editingId !== null && (
+                    <button type="button" onClick={resetForm}>
+                        Avbryt
+                    </button>
+                )}
             </form>
 
             <ul>
@@ -72,7 +106,20 @@ function MovementsPanel({ movements, onAdd, onDelete, today }) {
                         {movement.date} {movement.type === 'expense' ? '-' : '+'}
                         {movement.amount} {movement.account === 'card' ? 'Kort' : 'Kontanter'}{' '}
                         {movement.description}{' '}
-                        <button type="button" onClick={() => onDelete(movement.id)}>
+                        <button
+                            type="button"
+                            onClick={() => handleStartEdit(movement)}
+                            title="Rediger"
+                            aria-label="Rediger"
+                        >
+                            ✎
+                        </button>{' '}
+                        <button
+                            type="button"
+                            onClick={() => onDelete(movement.id)}
+                            title="Slett"
+                            aria-label="Slett"
+                        >
                             ✘
                         </button>
                     </li>
