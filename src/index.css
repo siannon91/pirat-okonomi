@@ -95,3 +95,8 @@ h1 {
 .day-selected {
   outline: 3px solid var(--sea-blue);
 }
+
+.entry-selected {
+  background-color: var(--parchment-dark);
+  font-weight: bold;
+}

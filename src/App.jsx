@@ -74,6 +74,10 @@ function App() {
 
   const today = simulatedDate || getToday()
   const shownDate = selectedDate || today
+  const monthEntries = movements
+    .filter((movement) => movement.date.slice(0, 7) === today.slice(0, 7))
+    .filter((movement) => movement.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
@@ -125,7 +129,7 @@ function App() {
         />
       </div>
       <div className="area-logbook">
-        <Logbook />
+        <Logbook entries={monthEntries} selectedDate={shownDate} />
       </div>
       <DemoControls
         today={today}

@@ -1,3 +1,9 @@
+function getSign(type) {
+    if (type === 'expense') return '-'
+    if (type === 'income') return '+'
+    return '⇄'
+}
+
 function GameScreen({ card, cash, monthGoal, monthSavings }) {
     return (
         <section>
