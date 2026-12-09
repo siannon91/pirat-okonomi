@@ -1,10 +1,14 @@
-import { useState } from 'react'
-import { getToday } from '../utils/dates'
+import { useState, useEffect } from 'react'
 
-function MovementsPanel({ movements, onAdd }) {
+function MovementsPanel({ movements, onAdd, today }) {
     const [type, setType] = useState('expense')
     const [account, setAccount] = useState('card')
-    const [date, setDate] = useState(getToday())
+    const [date, setDate] = useState(today)
+
+    useEffect(() => {
+        setDate(today)
+    }, [today])
+
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
 

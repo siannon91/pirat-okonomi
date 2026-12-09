@@ -60,7 +60,7 @@ function App() {
         <Header nickname={profile.nickname} />
       </div>
       <div className="area-movements">
-        <MovementsPanel movements={movements} onAdd={handleAddMovement} />
+        <MovementsPanel movements={movements} onAdd={handleAddMovement} today={today} />
       </div>
       <div className="area-game">
         <GameScreen card={card} cash={cash} />
