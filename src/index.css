@@ -27,3 +27,24 @@ body {
 h1 {
   font-family: "Pirata";
 }
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  grid-template-areas:
+    "header header header"
+    "movements game map"
+    "movements game logbook";
+  gap: 16px;
+  padding: 16px;
+}
+
+.area-header { grid-area: header; }
+.area-movements { grid-area: movements; }
+.area-game { grid-area: game; }
+.area-map { grid-area: map; }
+.area-logbook { grid-area: logbook; }
+
+.app > div {
+  border: 2px solid var(--gold);
+}

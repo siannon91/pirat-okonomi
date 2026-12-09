@@ -6,12 +6,22 @@ import Logbook from './components/Logbook'
 
 function App() {
   return (
-    <div>
-      <Header />
-      <MovementsPanel />
-      <GameScreen />
-      <PathMap />
-      <Logbook />
+    <div className="app">
+      <div className="area-header">
+        <Header />
+      </div>
+      <div className="area-movements">
+        <MovementsPanel />
+      </div>
+      <div className="area-game">
+        <GameScreen />
+      </div>
+      <div className="area-map">
+        <PathMap />
+      </div>
+      <div className="area-logbook">
+        <Logbook />
+      </div>
     </div>
   )
 }
