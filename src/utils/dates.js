@@ -15,3 +15,8 @@ export function addDays(dateString, days) {
     return formatDate(date)
 }
 
+export function getDaysInMonth(monthId) {
+    const [year, month] = monthId.split('-').map(Number)
+    return new Date(year, month, 0).getDate()
+}
+

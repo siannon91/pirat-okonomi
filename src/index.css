@@ -66,3 +66,32 @@ h1 {
   grid-column: 1 / -1;
   text-align: right;
 }
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.day {
+  padding: 6px 0;
+  border: 2px solid var(--wood);
+  background-color: var(--parchment-dark);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.day-past {
+  background-color: var(--wood);
+  color: var(--parchment);
+}
+
+.day-today {
+  background-color: var(--gold);
+  font-weight: bold;
+}
+
+.day-selected {
+  outline: 3px solid var(--sea-blue);
+}

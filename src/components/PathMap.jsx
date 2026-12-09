@@ -1,8 +1,41 @@
-function PathMap() {
+import { getDaysInMonth } from '../utils/dates'
+
+function PathMap({ monthId, today, selectedDate, onSelectDay }) {
+    const daysCount = getDaysInMonth(monthId)
+    const days = Array.from({ length: daysCount }, (_, index) => index + 1)
+
+    function getDateString(day) {
+        return `${monthId}-${String(day).padStart(2, '0')}`
+    }
+
+    function getDayClass(dateString) {
+        let className = 'day'
+        if (dateString < today) className += ' day-past'
+        if (dateString === today) className += ' day-today'
+        if (dateString === selectedDate) className += ' day-selected'
+        return className
+    }
+
     return (
         <section>
             <h2>Rutekart</h2>
-            <p>Her kommer kartet</p>
+            <div className="day-grid">
+                {days.map((day) => {
+                    const dateString = getDateString(day)
+                    return (
+                        <button
+                            key={day}
+                            type="button"
+                            className={getDayClass(dateString)}
+                            onClick={() => onSelectDay(dateString)}
+                        >
+                            {day}
+                        </button>
+                    )
+                })}
+            </div>
+            <p>Du er her: {today}</p>
+            <p>Valgt dag: {selectedDate}</p>
         </section>
     )
 }

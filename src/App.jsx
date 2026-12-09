@@ -26,6 +26,7 @@ function App() {
     const saved = localStorage.getItem('pirat-okonomi-months')
     return saved ? JSON.parse(saved) : []
   })
+  const [selectedDate, setSelectedDate] = useState(null)
 
   function handleAddMovement(movement) {
     const newMovements = [...movements, movement]
@@ -72,6 +73,7 @@ function App() {
   }
 
   const today = simulatedDate || getToday()
+  const shownDate = selectedDate || today
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
@@ -83,11 +85,13 @@ function App() {
     const newDate = addDays(today, 1)
     localStorage.setItem('pirat-okonomi-sim-date', newDate)
     setSimulatedDate(newDate)
+    setSelectedDate(null)
   }
 
   function handleResetDate() {
-  localStorage.removeItem('pirat-okonomi-sim-date')
-  setSimulatedDate(null)
+    localStorage.removeItem('pirat-okonomi-sim-date')
+    setSimulatedDate(null)
+    setSelectedDate(null)
   }
 
   return (
@@ -113,7 +117,12 @@ function App() {
         />
       </div>
       <div className="area-map">
-        <PathMap />
+        <PathMap
+          monthId={today.slice(0, 7)}
+          today={today}
+          selectedDate={shownDate}
+          onSelectDay={setSelectedDate}
+        />
       </div>
       <div className="area-logbook">
         <Logbook />
