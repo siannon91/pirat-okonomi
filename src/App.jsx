@@ -30,7 +30,7 @@ function App() {
         <MovementsPanel />
       </div>
       <div className="area-game">
-        <GameScreen />
+        <GameScreen card={profile.startCard} cash={profile.startCash} />
       </div>
       <div className="area-map">
         <PathMap />

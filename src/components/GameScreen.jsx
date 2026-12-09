@@ -1,12 +1,12 @@
-function GameScreen() {
+function GameScreen({ card, cash }) {
     return (
         <section>
             <div>
                 <p>Her kommer skipet</p>
             </div>
             <div>
-                <p>Dobloner: 0</p>
-                <p>Gullbarrer: 0</p>
+                <p>Dobloner: {card}</p>
+                <p>Gullbarrer: {cash}</p>
             </div>
         </section>
     )
