@@ -18,9 +18,12 @@ function App() {
     const saved = localStorage.getItem('pirat-okonomi-movements')
     return saved ? JSON.parse(saved) : []
   })
-
   const [simulatedDate, setSimulatedDate] = useState(() => {
     return localStorage.getItem('pirat-okonomi-sim-date')
+  })
+  const [months, setMonths] = useState(() => {
+    const saved = localStorage.getItem('pirat-okonomi-months')
+    return saved ? JSON.parse(saved) : []
   })
 
   function handleAddMovement(movement) {
@@ -46,8 +49,21 @@ function App() {
     }
 
   function handleOnboardingDone(data) {
-    localStorage.setItem('pirat-okonomi-profile', JSON.stringify(data))
-    setProfile(data)
+    const newProfile = {
+      nickname: data.nickname,
+      goal: data.goal,
+      startCard: data.startCard,
+      startCash: data.startCash,
+    }
+    const firstMonth = {
+      id: (simulatedDate || getToday()).slice(0, 7),
+      goal: data.monthGoal,
+      status: 'open',
+    }
+    localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
+    localStorage.setItem('pirat-okonomi-months', JSON.stringify([firstMonth]))
+    setProfile(newProfile)
+    setMonths([firstMonth])
   }
 
   if (!profile) {
@@ -57,6 +73,7 @@ function App() {
   const today = simulatedDate || getToday()
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
+  const currentMonth = months.find((month) => month.id === today.slice(0, 7))
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -84,7 +101,11 @@ function App() {
         />
       </div>
       <div className="area-game">
-        <GameScreen card={card} cash={cash} />
+        <GameScreen
+          card={card}
+          cash={cash}
+          monthGoal={currentMonth ? currentMonth.goal : null}
+        />
       </div>
       <div className="area-map">
         <PathMap />

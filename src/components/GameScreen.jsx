@@ -1,4 +1,4 @@
-function GameScreen({ card, cash }) {
+function GameScreen({ card, cash, monthGoal }) {
     return (
         <section>
             <div>
@@ -7,6 +7,7 @@ function GameScreen({ card, cash }) {
             <div>
                 <p>Dobloner: {card.toFixed(2)}</p>
                 <p>Gullbarrer: {cash.toFixed(2)}</p>
+                {monthGoal !== null && <p>Månedens mål: {monthGoal.toFixed(2)}</p>}
             </div>
         </section>
     )
