@@ -48,3 +48,16 @@ h1 {
 .app > div {
   border: 2px solid var(--gold);
 }
+
+.app > div {
+  background-color: var(--parchment);
+  color: var(--ink);
+  border: 4px solid var(--wood);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.app > .area-header {
+  background-color: var(--wood);
+  color: var(--parchment);
+}
