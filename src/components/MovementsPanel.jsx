@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { themes, getThemeLabel } from '../data/themes'
 
 function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     const [type, setType] = useState('expense')
@@ -12,6 +13,13 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
     const [editingId, setEditingId] = useState(null)
+    const [theme, setTheme] = useState('kraken')
+
+    function handleTypeChange(newType) {
+        setType(newType)
+        const firstTheme = themes.find((item) => item.type === newType)
+        setTheme(firstTheme ? firstTheme.id : '')
+    }
 
     function resetForm() {
         setEditingId(null)
@@ -20,6 +28,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         setDate(today)
         setAmount('')
         setDescription('')
+        setTheme('kraken')
     }
 
     function handleStartEdit(movement) {
@@ -29,6 +38,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         setDate(movement.date)
         setAmount(String(movement.amount))
         setDescription(movement.description)
+        setTheme(movement.theme || '')
     }
 
     function handleSubmit(event) {
@@ -40,6 +50,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
             id: editingId === null ? Date.now() : editingId,
             type: type,
             account: account,
+            theme: type === 'transfer' ? null : theme,
             date: date,
             amount: Number(amount),
             description: capitalized,
@@ -62,7 +73,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
             <h2>Inntekter og utgifter</h2>
 
             <form onSubmit={handleSubmit}>
-                <select value={type} onChange={(event) => setType(event.target.value)}>
+                <select value={type} onChange={(event) => handleTypeChange(event.target.value)}>
                     <option value="expense">Utgift</option>
                     <option value="income">Inntekt</option>
                     <option value="transfer">Overføring</option>
@@ -80,6 +91,17 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                         </>
                     )}
                 </select>
+                {type !== 'transfer' && (
+                    <select value={theme} onChange={(event) => setTheme(event.target.value)}>
+                        {themes
+                            .filter((item) => item.type === type)
+                            .map((item) => (
+                                <option key={item.id} value={item.id}>
+                                    {item.label}
+                                </option>
+                            ))}
+                    </select>
+                )}
                 <input
                     type="date"
                     required
@@ -120,6 +142,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                                 ${accountNames[movement.account === 'card' ? 'cash' : 'card']} ${movement.amount}`
                             : `${movement.type === 'expense' ? '-' :
                                 '+'}${movement.amount} ${accountNames[movement.account]}`}{' '}
+                        {getThemeLabel(movement.theme)}{' '}
                         {movement.description}{' '}
                         <button
                             type="button"
