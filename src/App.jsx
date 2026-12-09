@@ -5,8 +5,9 @@ import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
 import Onboarding from './components/OnBoarding'
-import { getToday } from './utils/dates'
+import { getToday, addDays } from './utils/dates'
 import { calculateBalance } from './utils/balances'
+import DemoControls from './components/DemoControls'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -16,6 +17,10 @@ function App() {
   const [movements, setMovements] = useState(() => {
     const saved = localStorage.getItem('pirat-okonomi-movements')
     return saved ? JSON.parse(saved) : []
+  })
+
+  const [simulatedDate, setSimulatedDate] = useState(() => {
+    return localStorage.getItem('pirat-okonomi-sim-date')
   })
 
   function handleAddMovement(movement) {
@@ -34,9 +39,20 @@ function App() {
     return <Onboarding onDone={handleOnboardingDone} />
   }
 
-  const today = getToday()
+  const today = simulatedDate || getToday()
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
+
+  function handleAdvanceDay() {
+    const newDate = addDays(today, 1)
+    localStorage.setItem('pirat-okonomi-sim-date', newDate)
+    setSimulatedDate(newDate)
+  }
+
+  function handleResetDate() {
+  localStorage.removeItem('pirat-okonomi-sim-date')
+  setSimulatedDate(null)
+  }
 
   return (
     <div className="app">
@@ -55,6 +71,11 @@ function App() {
       <div className="area-logbook">
         <Logbook />
       </div>
+      <DemoControls
+        today={today}
+        onAdvanceDay={handleAdvanceDay}
+        onReset={handleResetDate}
+      />
     </div>
   )
 }
