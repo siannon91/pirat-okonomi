@@ -3,8 +3,15 @@ import GameScreen from './components/GameScreen'
 import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
+import Onboarding from './components/OnBoarding'
 
 function App() {
+  const hasProfile = false
+
+  if (!hasProfile) {
+    return <Onboarding />
+  }
+
   return (
     <div className="app">
       <div className="area-header">
