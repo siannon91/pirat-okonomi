@@ -82,6 +82,7 @@ function App() {
     ? movements.filter((movement) => movement.date === selectedDate)
     : monthEntries
   const sceneMovement = movements.find((movement) => movement.id === sceneId) || null
+  const sceneQueue = movements.filter((movement) => movement.date === (selectedDate || today))
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
@@ -131,6 +132,7 @@ function App() {
           monthGoal={currentMonth ? currentMonth.goal : null}
           monthSavings={monthSavings}
           sceneMovement={sceneMovement}
+          sceneQueue={sceneQueue}
         />
       </div>
       <div className="area-map">

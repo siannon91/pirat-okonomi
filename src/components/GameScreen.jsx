@@ -1,11 +1,40 @@
+import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass } from '../utils/scene'
 
-function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement }) {
+const SHIP_ONLY_TIME = 5000
+const SCENE_TIME = 2000
+
+function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement, sceneQueue }) {
+    const [index, setIndex] = useState(0)
+    const [isShowing, setIsShowing] = useState(false)
+
+    const hasManualScene = sceneMovement !== null
+    const queueLength = sceneQueue.length
+
+    useEffect(() => {
+        if (queueLength === 0 || hasManualScene) return
+
+        const delay = isShowing ? SCENE_TIME : SHIP_ONLY_TIME
+        const timer = setTimeout(() => {
+            if (isShowing) {
+                setIsShowing(false)
+                setIndex((index + 1) % queueLength)
+            } else {
+                setIsShowing(true)
+            }
+        }, delay)
+
+        return () => clearTimeout(timer)
+    }, [isShowing, index, queueLength, hasManualScene])
+
+    const autoMovement = isShowing && queueLength > 0 ? sceneQueue[index % queueLength] : null
+    const currentMovement = sceneMovement || autoMovement
+
     return (
         <section>
-            <div className={`ship-frame ${getAuraClass(sceneMovement)}`}>
+            <div className={`ship-frame ${getAuraClass(currentMovement)}`}>
                 <p>Her kommer skipet</p>
-                {sceneMovement && <p>{getSceneText(sceneMovement)}</p>}
+                {currentMovement && <p>{getSceneText(currentMovement)}</p>}
             </div>
             <div>
                 <p>Dobloner: {card.toFixed(2)}</p>
