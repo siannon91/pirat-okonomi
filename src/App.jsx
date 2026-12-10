@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import GameScreen from './components/GameScreen'
 import MovementsPanel from './components/MovementsPanel'
@@ -9,6 +9,7 @@ import { getToday, addDays } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
 import { calculateMonthSavings } from './utils/savings'
+import { SCENE_TIME } from './utils/scene'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -27,12 +28,21 @@ function App() {
     return saved ? JSON.parse(saved) : []
   })
   const [selectedDate, setSelectedDate] = useState(null)
-  const [sceneId, setSceneId] = useState(null)
+  const [scene, setScene] = useState(null)
+
+  useEffect(() => {
+    if (!scene) return
+    const timer = setTimeout(() => setScene(null), SCENE_TIME)
+    return () => clearTimeout(timer)
+  }, [scene])
 
   function handleAddMovement(movement) {
     const newMovements = [...movements, movement]
     localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
     setMovements(newMovements)
+    if (movement.date === (simulatedDate || getToday())) {
+      setScene({ id: movement.id })
+    }
   }
 
   function handleDeleteMovement(id) {
@@ -81,7 +91,9 @@ function App() {
   const logbookEntries = selectedDate
     ? movements.filter((movement) => movement.date === selectedDate)
     : monthEntries
-  const sceneMovement = movements.find((movement) => movement.id === sceneId) || null
+  const sceneMovement = scene
+    ? movements.find((movement) => movement.id === scene.id) || null
+    : null
   const sceneQueue = movements.filter((movement) => movement.date === (selectedDate || today))
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
@@ -108,7 +120,7 @@ function App() {
   }
 
   function handleSelectEntry(id) {
-    setSceneId(id === sceneId ? null : id)
+    setScene({id : id})
   }
 
   return (

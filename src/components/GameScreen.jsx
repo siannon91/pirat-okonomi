@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react'
-import { getSceneText, getAuraClass } from '../utils/scene'
+import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils/scene'
 
-const SHIP_ONLY_TIME = 5000
-const SCENE_TIME = 6000
 
 function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
@@ -26,6 +24,10 @@ function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement, sceneQ
 
         return () => clearTimeout(timer)
     }, [isShowing, index, queueLength, hasManualScene])
+
+    useEffect(() => {
+        if (hasManualScene) setIsShowing(false)
+     }, [hasManualScene])
 
     const autoMovement = isShowing && queueLength > 0 ? sceneQueue[index % queueLength] : null
     const currentMovement = sceneMovement || autoMovement

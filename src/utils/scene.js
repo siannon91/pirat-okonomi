@@ -1,5 +1,8 @@
 import { themes } from '../data/themes'
 
+export const SHIP_ONLY_TIME = 5000
+export const SCENE_TIME = 6000
+
 const currencyNames = { card: 'dobloner', cash: 'gullbarrer' }
 const accountNames = { card: 'Kort', cash: 'Kontanter' }
 
