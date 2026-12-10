@@ -13,6 +13,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
     const [editingId, setEditingId] = useState(null)
     const [theme, setTheme] = useState('')
     const [formError, setFormError] = useState('')
+    const [recurring, setRecurring] = useState(false)
     
     useEffect(() => {
         setDate(today)
@@ -35,6 +36,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
         setDescription('')
         setTheme('')
         setFormError('')
+        setRecurring(false)
     }
 
     function handleStartEdit(movement) {
@@ -50,6 +52,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
         } else {
             setAccount(movement.account)
         }
+        setRecurring(movement.recurring === true)
     }
 
     function handleSubmit(event) {
@@ -68,6 +71,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
             date: date,
             amount: Number(amount),
             description: capitalized,
+            recurring: recurring,
         }
 
         const error = getOverdrawError(movement, movements, startBalances)
@@ -85,6 +89,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
             onAdd(movement)
             setAmount('')
             setDescription('')
+            setRecurring(false)
         } else {
             onEdit(movement)
             resetForm()
@@ -147,6 +152,14 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
                 />
+                <label>
+                    <input
+                        type="checkbox"
+                        checked={recurring}
+                        onChange={(event) => setRecurring(event.target.checked)}
+                    />
+                    Gjentas hver måned
+                </label>
                 <button type="submit">
                     {editingId === null ? 'Legg til' : 'Lagre endringer'}
                 </button>
@@ -167,6 +180,13 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                             : `${movement.type === 'expense' ? '-' : '+'}${movement.amount} ${accountNames[movement.account]}`}{' '}
                         {getThemeLabel(movement.theme)}{' '}
                         {movement.description}{' '}
+                        {movement.recurring && (
+                            <>
+                                <span role="img" aria-label="Gjentas hver måned" title="Gjentas hver måned">
+                                    📌
+                                </span>{' '}
+                            </>
+                        )}
                         <button
                             type="button"
                             onClick={() => handleStartEdit(movement)}
