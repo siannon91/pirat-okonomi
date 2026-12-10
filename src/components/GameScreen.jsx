@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils/scene'
 
 
-function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement, sceneQueue }) {
+function GameScreen({ card, cash, monthGoal, monthSavings, goal, totalSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
     const [isShowing, setIsShowing] = useState(false)
 
@@ -41,6 +41,11 @@ function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement, sceneQ
             <div>
                 <p>Dobloner: {card.toFixed(2)}</p>
                 <p>Gullbarrer: {cash.toFixed(2)}</p>
+                <p>
+                    {totalSavings >= goal
+                        ? 'Det store byttet er nådd (bekreftes ved månedens slutt)'
+                        : `Igjen til det store byttet: ${(goal - totalSavings).toFixed(2)}`}
+                </p>
                 {monthGoal !== null && (
                     <div>
                         <p>Månedens mål: {monthSavings.toFixed(2)} / {monthGoal.toFixed(2)}</p>

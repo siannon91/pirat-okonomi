@@ -8,7 +8,7 @@ import Onboarding from './components/OnBoarding'
 import { getToday, addDays } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
-import { calculateMonthSavings } from './utils/savings'
+import { calculateMonthSavings, calculateTotalSavings } from './utils/savings'
 import { SCENE_TIME } from './utils/scene'
 
 function App() {
@@ -101,6 +101,8 @@ function App() {
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
     : 0
+  const campaignStart = months.length > 0 ? months[0].id : today.slice(0, 7)
+  const totalSavings = calculateTotalSavings(movements, campaignStart, today)  
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -143,6 +145,8 @@ function App() {
           cash={cash}
           monthGoal={currentMonth ? currentMonth.goal : null}
           monthSavings={monthSavings}
+          goal={profile.goal}
+          totalSavings={totalSavings}
           sceneMovement={sceneMovement}
           sceneQueue={sceneQueue}
         />
