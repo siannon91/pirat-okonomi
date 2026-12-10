@@ -10,6 +10,7 @@ import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
 import { calculateMonthSavings, calculateTotalSavings } from './utils/savings'
 import { SCENE_TIME } from './utils/scene'
+import PortPreparation from './components/PortPreparation'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -131,6 +132,26 @@ function App() {
 
   function handleSelectEntry(id) {
     setScene({id : id})
+  }
+
+  function handleStartMonth(goal) {
+    const newMonth = { id: today.slice(0, 7), goal: goal, status: 'open' }
+    const newMonths = [...months, newMonth]
+    localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
+    setMonths(newMonths)
+  }
+
+  if (!currentMonth) {
+    return (
+      <>
+        <PortPreparation monthId={today.slice(0, 7)} onConfirm={handleStartMonth} />
+        <DemoControls
+          today={today}
+          onAdvanceDay={handleAdvanceDay}
+          onReset={handleResetDate}
+        />
+      </>
+    )
   }
 
   return (
