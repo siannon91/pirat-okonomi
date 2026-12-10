@@ -13,12 +13,11 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
     const [editingId, setEditingId] = useState(null)
-    const [theme, setTheme] = useState('kraken')
+    const [theme, setTheme] = useState('')
 
     function handleTypeChange(newType) {
         setType(newType)
-        const firstTheme = themes.find((item) => item.type === newType)
-        setTheme(firstTheme ? firstTheme.id : '')
+        setTheme('')
     }
 
     function resetForm() {
@@ -28,7 +27,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         setDate(today)
         setAmount('')
         setDescription('')
-        setTheme('kraken')
+        setTheme('')
     }
 
     function handleStartEdit(movement) {
@@ -93,6 +92,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                 </select>
                 {type !== 'transfer' && (
                     <select value={theme} onChange={(event) => setTheme(event.target.value)}>
+                        <option value="">Tema (valgfritt)</option>
                         {themes
                             .filter((item) => item.type === type)
                             .map((item) => (
