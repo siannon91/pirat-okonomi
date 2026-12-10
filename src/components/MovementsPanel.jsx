@@ -53,8 +53,12 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         const cleanDescription = description.trim()
         const capitalized =
             cleanDescription.charAt(0).toUpperCase() + cleanDescription.slice(1)
-         const [from, to] = direction.split('>')
-            const movement = {
+        const [from, to] = direction.split('>')
+            if (type === 'transfer' && from === 'gems') {
+                const confirmed = window.confirm('Er du sikker på at du vil bruke nødfondet?')
+                if (!confirmed) return
+            }
+        const movement = {
             id: editingId === null ? Date.now() : editingId,
             type: type,
             account: type === 'transfer' ? from : account,
