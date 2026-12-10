@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass } from '../utils/scene'
 
 const SHIP_ONLY_TIME = 5000
-const SCENE_TIME = 2000
+const SCENE_TIME = 6000
 
 function GameScreen({ card, cash, monthGoal, monthSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)

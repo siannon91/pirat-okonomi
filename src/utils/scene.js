@@ -30,6 +30,5 @@ export function getSceneText(movement) {
 export function getAuraClass(movement) {
     if (!movement) return ''
     if (movement.type === 'transfer') return 'aura-gold'
-    if (findTheme(movement)) return ''
     return movement.type === 'income' ? 'aura-green' : 'aura-red'
 }
