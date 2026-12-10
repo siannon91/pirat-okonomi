@@ -4,7 +4,7 @@ function getSign(type) {
     return '⇄'
 }
 
-function Logbook({ entries, selectedDate }) {
+function Logbook({ entries, selectedDate, onSelectEntry }) {
     return (
         <section>
             <h2>Loggbok</h2>
@@ -15,8 +15,10 @@ function Logbook({ entries, selectedDate }) {
                 <ul>
                     {entries.map((entry) => (
                         <li key={entry.id}>
-                            {entry.date.slice(8)}. {getSign(entry.type)}
-                            {entry.amount} {entry.description}
+                            <button type="button" onClick={() => onSelectEntry(entry.id)}>
+                                {entry.date.slice(8)}. {getSign(entry.type)}
+                                {entry.amount} {entry.description}
+                            </button>
                         </li>
                     ))}
                 </ul>

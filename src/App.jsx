@@ -4,7 +4,7 @@ import GameScreen from './components/GameScreen'
 import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
-import OnBoarding from './components/OnBoarding'
+import Onboarding from './components/OnBoarding'
 import { getToday, addDays } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
@@ -27,6 +27,7 @@ function App() {
     return saved ? JSON.parse(saved) : []
   })
   const [selectedDate, setSelectedDate] = useState(null)
+  const [sceneId, setSceneId] = useState(null)
 
   function handleAddMovement(movement) {
     const newMovements = [...movements, movement]
@@ -80,6 +81,7 @@ function App() {
   const logbookEntries = selectedDate
     ? movements.filter((movement) => movement.date === selectedDate)
     : monthEntries
+  const sceneMovement = movements.find((movement) => movement.id === sceneId) || null
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
@@ -104,6 +106,10 @@ function App() {
     setSelectedDate(dateString === selectedDate ? null : dateString)
   }
 
+  function handleSelectEntry(id) {
+    setSceneId(id === sceneId ? null : id)
+  }
+
   return (
     <div className="app">
       <div className="area-header">
@@ -124,6 +130,7 @@ function App() {
           cash={cash}
           monthGoal={currentMonth ? currentMonth.goal : null}
           monthSavings={monthSavings}
+          sceneMovement={sceneMovement}
         />
       </div>
       <div className="area-map">
@@ -135,7 +142,11 @@ function App() {
         />
       </div>
       <div className="area-logbook">
-        <Logbook entries={logbookEntries} selectedDate={selectedDate} />
+        <Logbook
+          entries={logbookEntries} 
+          selectedDate={selectedDate}
+          onSelectEntry={handleSelectEntry}
+        />
       </div>
       <DemoControls
         today={today}

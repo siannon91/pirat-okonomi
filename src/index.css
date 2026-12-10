@@ -100,3 +100,28 @@ h1 {
   background-color: var(--parchment-dark);
   font-weight: bold;
 }
+
+.ship-frame {
+  border: 4px solid var(--wood);
+  min-height: 200px;
+  padding: 8px;
+}
+
+.aura-red { --aura-color: 200, 30, 30; }
+.aura-green { --aura-color: 30, 160, 60; }
+.aura-gold { --aura-color: 201, 150, 43; }
+
+.aura-red,
+.aura-green,
+.aura-gold {
+  animation: aura-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes aura-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px 2px rgba(var(--aura-color), 0.4);
+  }
+  50% {
+    box-shadow: 0 0 18px 8px rgba(var(--aura-color), 0.9);
+  }
+}
