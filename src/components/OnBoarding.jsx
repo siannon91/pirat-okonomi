@@ -27,66 +27,106 @@ function Onboarding({ onDone }) {
         <form onSubmit={handleSubmit}>
             <h1>Velkommen, pirat!</h1>
 
-            <label htmlFor="nickname">Velg piratnavnet ditt</label>
-            <input
-                id="nickname"
-                type="text"
-                required
-                value={nickname}
-                onChange={(event) => setNickname(event.target.value)}
+            <div className="field">
+                <label htmlFor="nickname">Velg piratnavnet ditt</label>
+                    <input
+                        id="nickname"
+                        type="text"
+                        required
+                        placeholder="Piratnavn"
+                        value={nickname}
+                        onChange={(event) => setNickname(event.target.value)}
             />
+            </div>
 
-            <label htmlFor="goal">Det store byttet (hvor mye vil du spare i løpet av ett år?)</label>
-            <input
-                id="goal"
-                type="number"
-                min="0.01"
-                step="0.01"
-                required
-                value={goal}
-                onChange={(event) => setGoal(event.target.value)}
-            />
+            <div className="field">
+                <label htmlFor="goal">Det store byttet</label>
+                    <input
+                        id="goal"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="Beløp"
+                        aria-describedby="goal-hint"
+                        value={goal}
+                        onChange={(event) => setGoal(event.target.value)}
+                    />
+                    <small id="goal-hint" className="hint">
+                        Hvor mye vil du spare i løpet av ett år?
+                    </small>
+            </div>
 
-            <label htmlFor="monthGoal">Månedens mål (hvor mye vil du spare denne måneden?)</label>
-            <input
-                id="monthGoal"
-                type="number"
-                min="0.01"
-                step="0.01"
-                required
-                value={monthGoal}
-                onChange={(event) => setMonthGoal(event.target.value)}
-            />
+            <div className="field">
+                <label htmlFor="monthGoal">Månedens mål</label>
+                <input
+                    id="monthGoal"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    required
+                    placeholder="Beløp"
+                    aria-describedby="monthGoal-hint"
+                    value={monthGoal}
+                    onChange={(event) => setMonthGoal(event.target.value)}
+                />
+                <small id="monthGoal-hint" className="hint">
+                    Hvor mye vil du spare denne måneden?
+                </small>
+            </div>
 
-            <label htmlFor="startCard">Dobloner på kortet nå</label>
-            <input
-                id="startCard"
-                type="number"
-                min="0.01"
-                step="0.01"
-                value={startCard}
-                onChange={(event) => setStartCard(event.target.value)}
-            />
+            <p>Hvor mye har du akkurat nå?</p>
 
-            <label htmlFor="startCash">Gullbarrer i kontanter nå</label>
-            <input
-                id="startCash"
-                type="number"
-                min="0.01"
-                step="0.01"
-                value={startCash}
-                onChange={(event) => setStartCash(event.target.value)}
-            />
+            <div className="field">
+                <label htmlFor="startCard">Dobloner</label>
+                <input
+                    id="startCard"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Penger på bankkort"
+                    aria-describedby="startCard-hint"
+                    value={startCard}
+                    onChange={(event) => setStartCard(event.target.value)}
+                />
+                <small id="startCard-hint" className="hint">
+                    Det du har på bankkortet akkurat nå.
+                </small>
+            </div>
 
-            <label htmlFor="startGems">Edelstener i nødfondet nå(valgfritt)</label>
-            <input
-                id="startGems"
-                type="number"
-                min="0"
-                step="0.01"
-                value={startGems}
-                onChange={(event) => setStartGems(event.target.value)}
-            />
+            <div className="field">
+                <label htmlFor="startCash">Gullbarrer</label>
+                <input
+                    id="startCash"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Kontanter"
+                    aria-describedby="startCash-hint"
+                    value={startCash}
+                    onChange={(event) => setStartCash(event.target.value)}
+                />
+                <small id="startCash-hint" className="hint">
+                    Kontantene du har på deg akkurat nå.
+                </small>
+            </div>
+
+            <div className="field">
+                <label htmlFor="startGems">Edelstener (valgfritt)</label>
+                <input
+                    id="startGems"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Nødfondet"
+                    aria-describedby="startGems-hint"
+                    value={startGems}
+                    onChange={(event) => setStartGems(event.target.value)}
+                />
+                <small id="startGems-hint" className="hint">
+                    Penger du har satt til side til nødstilfeller. Kan stå tomt.
+                </small>
+            </div>
 
             <button type="submit">Gå om bord</button>
         </form>

@@ -125,3 +125,24 @@ h1 {
     box-shadow: 0 0 18px 8px rgba(var(--aura-color), 0.9);
   }
 }
+
+.field {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.field .hint {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  padding: 4px 8px;
+  background-color: var(--parchment);
+  color: var(--ink);
+  border: 1px solid var(--wood);
+}
+
+.field:focus-within .hint {
+  display: block;
+}
