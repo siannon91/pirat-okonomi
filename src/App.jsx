@@ -67,6 +67,7 @@ function App() {
       goal: data.goal,
       startCard: data.startCard,
       startCash: data.startCash,
+      startGems: data.startGems,
     }
     const firstMonth = {
       id: (simulatedDate || getToday()).slice(0, 7),

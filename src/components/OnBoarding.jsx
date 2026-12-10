@@ -3,9 +3,10 @@ import { useState } from 'react'
 function Onboarding({ onDone }) {
     const [nickname, setNickname] = useState('')
     const [goal, setGoal] = useState('')
+    const [monthGoal, setMonthGoal] = useState('')
     const [startCard, setStartCard] = useState('')
     const [startCash, setStartCash] = useState('')
-    const [monthGoal, setMonthGoal] = useState('')
+    const [startGems, setStartGems] = useState('')
 
     function handleSubmit(event) {
         event.preventDefault()
@@ -15,9 +16,10 @@ function Onboarding({ onDone }) {
         onDone({
             nickname: nickname.trim(),
             goal: Number(goal),
+            monthGoal: Number(monthGoal),
             startCard: Number(startCard),
             startCash: Number(startCash),
-            monthGoal: Number(monthGoal),
+            startGems: Number(startGems),
         })
     }
 
@@ -29,6 +31,7 @@ function Onboarding({ onDone }) {
             <input
                 id="nickname"
                 type="text"
+                required
                 value={nickname}
                 onChange={(event) => setNickname(event.target.value)}
             />
@@ -73,6 +76,16 @@ function Onboarding({ onDone }) {
                 step="0.01"
                 value={startCash}
                 onChange={(event) => setStartCash(event.target.value)}
+            />
+
+            <label htmlFor="startGems">Edelstener i nødfondet nå(valgfritt)</label>
+            <input
+                id="startGems"
+                type="number"
+                min="0"
+                step="0.01"
+                value={startGems}
+                onChange={(event) => setStartGems(event.target.value)}
             />
 
             <button type="submit">Gå om bord</button>
