@@ -99,6 +99,12 @@ function App() {
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
   const gems = calculateBalance(profile.startGems || 0, movements, 'gems', today)
+  const startBalances = {
+    card: profile.startCard,
+    cash: profile.startCash,
+    gems: profile.startGems || 0,
+  }
+
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
@@ -139,6 +145,7 @@ function App() {
           onEdit={handleEditMovement}
           onDelete={handleDeleteMovement}
           today={today}
+          startBalances={startBalances}
         />
       </div>
       <div className="area-game">

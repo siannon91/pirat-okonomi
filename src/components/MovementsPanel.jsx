@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { themes, getThemeLabel } from '../data/themes'
 import { getTransferTarget } from '../utils/balances'
+import { getOverdrawError } from '../utils/validation'
 
-function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
+function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalances }) {
     const [type, setType] = useState('expense')
     const [account, setAccount] = useState('card')
     const [direction, setDirection] = useState('card>cash')
@@ -11,6 +12,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     const [description, setDescription] = useState('')
     const [editingId, setEditingId] = useState(null)
     const [theme, setTheme] = useState('')
+    const [formError, setFormError] = useState('')
     
     useEffect(() => {
         setDate(today)
@@ -32,9 +34,11 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         setAmount('')
         setDescription('')
         setTheme('')
+        setFormError('')
     }
 
     function handleStartEdit(movement) {
+        setFormError('')
         setEditingId(movement.id)
         setType(movement.type)
         setDate(movement.date)
@@ -50,14 +54,11 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
 
     function handleSubmit(event) {
         event.preventDefault()
+        setFormError('')
         const cleanDescription = description.trim()
         const capitalized =
             cleanDescription.charAt(0).toUpperCase() + cleanDescription.slice(1)
         const [from, to] = direction.split('>')
-            if (type === 'transfer' && from === 'gems') {
-                const confirmed = window.confirm('Er du sikker på at du vil bruke nødfondet?')
-                if (!confirmed) return
-            }
         const movement = {
             id: editingId === null ? Date.now() : editingId,
             type: type,
@@ -68,6 +69,18 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
             amount: Number(amount),
             description: capitalized,
         }
+
+        const error = getOverdrawError(movement, movements, startBalances)
+        if (error) {
+            setFormError(error)
+            return
+        }
+
+        if (type === 'transfer' && from === 'gems') {
+            const confirmed = window.confirm('Er du sikker på at du vil bruke nødfondet?')
+            if (!confirmed) return
+        }
+
         if (editingId === null) {
             onAdd(movement)
             setAmount('')
@@ -76,7 +89,6 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
             onEdit(movement)
             resetForm()
         }
-
     }
 
     return (
@@ -143,6 +155,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                         Avbryt
                     </button>
                 )}
+                {formError && <p role="alert">{formError}</p>}
             </form>
 
             <ul>
