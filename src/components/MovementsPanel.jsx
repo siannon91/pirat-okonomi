@@ -1,20 +1,23 @@
 import { useState, useEffect } from 'react'
 import { themes, getThemeLabel } from '../data/themes'
+import { getTransferTarget } from '../utils/balances'
 
 function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     const [type, setType] = useState('expense')
     const [account, setAccount] = useState('card')
-    const [date, setDate] = useState(today)
-
-    useEffect(() => {
-        setDate(today)
-    }, [today])
-
+    const [direction, setDirection] = useState('card>cash')
+    const [date, setDate] = useState(today)    
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
     const [editingId, setEditingId] = useState(null)
     const [theme, setTheme] = useState('')
-
+    
+    useEffect(() => {
+        setDate(today)
+    }, [today])
+    
+    const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
+    
     function handleTypeChange(newType) {
         setType(newType)
         setTheme('')
@@ -24,6 +27,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         setEditingId(null)
         setType('expense')
         setAccount('card')
+        setDirection('card>cash')
         setDate(today)
         setAmount('')
         setDescription('')
@@ -33,11 +37,15 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
     function handleStartEdit(movement) {
         setEditingId(movement.id)
         setType(movement.type)
-        setAccount(movement.account)
         setDate(movement.date)
         setAmount(String(movement.amount))
         setDescription(movement.description)
         setTheme(movement.theme || '')
+        if (movement.type === 'transfer') {
+            setDirection(`${movement.account}>${getTransferTarget(movement)}`)
+        } else {
+            setAccount(movement.account)
+        }
     }
 
     function handleSubmit(event) {
@@ -45,10 +53,12 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
         const cleanDescription = description.trim()
         const capitalized =
             cleanDescription.charAt(0).toUpperCase() + cleanDescription.slice(1)
-        const movement = {
+         const [from, to] = direction.split('>')
+            const movement = {
             id: editingId === null ? Date.now() : editingId,
             type: type,
-            account: account,
+            account: type === 'transfer' ? from : account,
+            toAccount: type === 'transfer' ? to : null,
             theme: type === 'transfer' ? null : theme,
             date: date,
             amount: Number(amount),
@@ -65,8 +75,6 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
 
     }
 
-    const accountNames = { card: 'Kort', cash: 'Kontanter' }
-
     return (
         <aside>
             <h2>Inntekter og utgifter</h2>
@@ -77,20 +85,20 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                     <option value="income">Inntekt</option>
                     <option value="transfer">Overføring</option>
                 </select>
-                <select value={account} onChange={(event) => setAccount(event.target.value)}>
-                    {type === 'transfer' ? (
-                        <>
-                            <option value="card">Kort → Kontanter</option>
-                            <option value="cash">Kontanter → Kort</option>
-                        </>
+                {type === 'transfer' ? (
+                        <select value={direction} onChange={(event) => setDirection(event.target.value)}>
+                            <option value="card>cash">Kort → Kontanter</option>
+                            <option value="cash>card">Kontanter → Kort</option>
+                            <option value="card>gems">Kort → Edelstener</option>
+                            <option value="gems>card">Edelstener → Kort</option>
+                        </select>
                     ) : (
-                        <>
+                        <select value={account} onChange={(event) => setAccount(event.target.value)}>
                             <option value="card">Kort (dobloner)</option>
                             <option value="cash">Kontanter (gullbarrer)</option>
-                        </>
+                        </select>
                     )}
-                </select>
-                {type !== 'transfer' && (
+                    {type !== 'transfer' && (
                     <select value={theme} onChange={(event) => setTheme(event.target.value)}>
                         <option value="">Tema (valgfritt)</option>
                         {themes
@@ -138,10 +146,8 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today }) {
                     <li key={movement.id}>
                         {movement.date}{' '}
                         {movement.type === 'transfer'
-                            ? `${accountNames[movement.account]} →
-                                ${accountNames[movement.account === 'card' ? 'cash' : 'card']} ${movement.amount}`
-                            : `${movement.type === 'expense' ? '-' :
-                                '+'}${movement.amount} ${accountNames[movement.account]}`}{' '}
+                            ? `${accountNames[movement.account]} → ${accountNames[getTransferTarget(movement)]} ${movement.amount}`
+                            : `${movement.type === 'expense' ? '-' : '+'}${movement.amount} ${accountNames[movement.account]}`}{' '}
                         {getThemeLabel(movement.theme)}{' '}
                         {movement.description}{' '}
                         <button
