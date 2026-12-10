@@ -1,3 +1,8 @@
+export function getTransferTarget(movement) {
+   if (movement.toAccount) return movement.toAccount
+   return movement.account === 'card' ? 'cash' : 'card'
+}
+
 export function calculateBalance(startBalance, movements, account, today) {
     let balance = startBalance
 
@@ -7,7 +12,8 @@ export function calculateBalance(startBalance, movements, account, today) {
       if (movement.type === 'transfer') {
          if (movement.account === account) {
             balance = balance - movement.amount
-         } else {
+         }
+         if (getTransferTarget(movement) === account) {
             balance = balance + movement.amount
          }
          continue

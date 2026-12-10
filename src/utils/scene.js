@@ -1,10 +1,11 @@
 import { themes } from '../data/themes'
+import { getTransferTarget } from './balances'
 
 export const SHIP_ONLY_TIME = 5000
 export const SCENE_TIME = 6000
 
-const currencyNames = { card: 'dobloner', cash: 'gullbarrer' }
-const accountNames = { card: 'Kort', cash: 'Kontanter' }
+const currencyNames = { card: 'dobloner', cash: 'gullbarrer', gems: 'edelstener' }
+const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
 
 function findTheme(movement) {
     return themes.find((item) => item.id === movement.theme)
@@ -17,7 +18,7 @@ function formatAmount(movement) {
 export function getSceneText(movement) {
     if (movement.type === 'transfer') {
         const from = accountNames[movement.account]
-        const to = movement.account === 'card' ? accountNames.cash : accountNames.card
+        const to = accountNames[getTransferTarget(movement)]
         return `${movement.amount.toFixed(2)} flyttet fra ${from} til ${to}`
     }
 

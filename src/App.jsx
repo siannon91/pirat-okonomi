@@ -97,6 +97,7 @@ function App() {
   const sceneQueue = movements.filter((movement) => movement.date === (selectedDate || today))
   const card = calculateBalance(profile.startCard, movements, 'card', today)
   const cash = calculateBalance(profile.startCash, movements, 'cash', today)
+  const gems = calculateBalance(profile.startGems || 0, movements, 'gems', today)
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
@@ -143,6 +144,7 @@ function App() {
         <GameScreen
           card={card}
           cash={cash}
+          gems={gems}
           monthGoal={currentMonth ? currentMonth.goal : null}
           monthSavings={monthSavings}
           goal={profile.goal}
