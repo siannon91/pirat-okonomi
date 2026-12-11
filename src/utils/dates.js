@@ -20,3 +20,7 @@ export function getDaysInMonth(monthId) {
     return new Date(year, month, 0).getDate()
 }
 
+export function getFirstDayOfNextMonth(dateString) {
+    const [year, month] = dateString.split('-').map(Number)
+    return formatDate(new Date(year, month, 1))
+}

@@ -5,12 +5,13 @@ import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
 import Onboarding from './components/OnBoarding'
-import { getToday, addDays } from './utils/dates'
+import { getToday, addDays, getFirstDayOfNextMonth } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
 import { calculateMonthSavings, calculateTotalSavings } from './utils/savings'
 import { SCENE_TIME } from './utils/scene'
 import PortPreparation from './components/PortPreparation'
+import MonthClosing from './components/MonthClosing'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -107,6 +108,10 @@ function App() {
   }
 
   const currentMonth = months.find((month) => month.id === today.slice(0, 7))
+  const todayMonthId = today.slice(0, 7)
+  const monthToClose = months.find(
+    (month) => month.status === 'open' && month.id < todayMonthId
+  )
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
     : 0
@@ -126,6 +131,13 @@ function App() {
     setSelectedDate(null)
   }
 
+  function handleNextMonth() {
+    const newDate = getFirstDayOfNextMonth(today)
+    localStorage.setItem('pirat-okonomi-sim-date', newDate)
+    setSimulatedDate(newDate)
+    setSelectedDate(null)
+  }
+
   function handleSelectDay(dateString) {
     setSelectedDate(dateString === selectedDate ? null : dateString)
   }
@@ -141,6 +153,32 @@ function App() {
     setMonths(newMonths)
   }
 
+  function handleCloseMonth() {
+    const newMonths = months.map((month) =>
+      month.id === monthToClose.id ? { ...month, status: 'closed' } : month
+    )
+    localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
+    setMonths(newMonths)
+  }
+
+  if (monthToClose) {
+    return (
+      <>
+        <MonthClosing
+          monthId={monthToClose.id}
+          expected={{ card: card, cash: cash, gems: gems }}
+          onConfirm={handleCloseMonth}
+        />
+        <DemoControls
+          today={today}
+          onAdvanceDay={handleAdvanceDay}
+          onNextMonth={handleNextMonth}
+          onReset={handleResetDate}
+        />
+      </>
+    )
+  }
+
   if (!currentMonth) {
     return (
       <>
@@ -148,6 +186,7 @@ function App() {
         <DemoControls
           today={today}
           onAdvanceDay={handleAdvanceDay}
+          onNextMonth={handleNextMonth}
           onReset={handleResetDate}
         />
       </>
@@ -200,6 +239,7 @@ function App() {
       <DemoControls
         today={today}
         onAdvanceDay={handleAdvanceDay}
+        onNextMonth={handleNextMonth}
         onReset={handleResetDate}
       />
     </div>
