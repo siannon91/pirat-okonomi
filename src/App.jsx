@@ -5,7 +5,7 @@ import MovementsPanel from './components/MovementsPanel'
 import PathMap from './components/PathMap'
 import Logbook from './components/Logbook'
 import Onboarding from './components/OnBoarding'
-import { getToday, addDays, getFirstDayOfNextMonth } from './utils/dates'
+import { getToday, addDays, getFirstDayOfNextMonth, getDaysInMonth } from './utils/dates'
 import { calculateBalance } from './utils/balances'
 import DemoControls from './components/DemoControls'
 import { calculateMonthSavings, calculateTotalSavings } from './utils/savings'
@@ -153,11 +153,34 @@ function App() {
     setMonths(newMonths)
   }
 
-  function handleCloseMonth() {
+  function handleCloseMonth(real) {
+    const lastDay = `${monthToClose.id}-${String(getDaysInMonth(monthToClose.id)).padStart(2, '0')}`
+    const expectedBalances = { card: card, cash: cash, gems: gems }
+
+    const adjustments = []
+    for (const account of ['card', 'cash', 'gems']) {
+      const difference = Math.round((real[account] - expectedBalances[account]) * 100) / 100
+      if (difference === 0) continue
+      adjustments.push({
+        id: Date.now() + adjustments.length,
+        type: difference > 0 ? 'income' : 'expense',
+        account: account,
+        toAccount: null,
+        theme: '',
+        recurring: false,
+        adjustment: true,
+        date: lastDay,
+        amount: Math.abs(difference),
+        description: 'Kursjustering',
+      })
+    }
+    const newMovements = [...movements, ...adjustments]
     const newMonths = months.map((month) =>
       month.id === monthToClose.id ? { ...month, status: 'closed' } : month
     )
+    localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
+    setMovements(newMovements)
     setMonths(newMonths)
   }
 
