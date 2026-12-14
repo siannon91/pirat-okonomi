@@ -19,6 +19,7 @@ export function createDemoData() {
             month.savings = 1000
             month.reached = true
             month.resultSeen = true
+            month.totalSavings = number * 1000
         }
         months.push(month)
 

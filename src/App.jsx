@@ -122,7 +122,7 @@ function App() {
     : 0
   const campaignStart = months.length > 0 ? months[0].id : today.slice(0, 7)
   const totalSavings = calculateTotalSavings(movements, campaignStart, today)
-  const level = getLevel(months)
+  const level = getLevel(months, profile.goal, profile.jollyGoal)
   const rank = getRank(level)
 
 
@@ -204,8 +204,9 @@ function App() {
     const newMovements = [...movements, ...adjustments]
     const savings = Math.round(calculateMonthSavings(newMovements, monthToClose.id, today) * 100) / 100
     const reached = savings >= monthToClose.goal
+    const totalAtClose = Math.round(calculateTotalSavings(newMovements, campaignStart, lastDay) * 100) / 100
     const newMonths = months.map((month) =>
-      month.id === monthToClose.id ? { ...month, status: 'closed', savings: savings, reached: reached, resultSeen: false } : month
+      month.id === monthToClose.id ? { ...month, status: 'closed', savings: savings, reached: reached, totalSavings: totalAtClose, resultSeen: false } : month
     )
     localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))

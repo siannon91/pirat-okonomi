@@ -11,4 +11,6 @@ export const ranks = [
     { name: 'Kommodor', addition: 'Gallionsfigur' },
     { name: 'Storkaper', addition: 'Flere kanoner' },
     { name: 'Havets admiral', addition: 'Stort piratflagg og vinrøde seil' },
+    { name: 'Konge over de sju hav', addition: 'Svart storseil med dødningehode' },
+    { name: 'Legendarisk pirat', addition: 'Episk storm' },
 ]
