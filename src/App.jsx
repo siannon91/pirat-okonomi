@@ -13,6 +13,7 @@ import { SCENE_TIME } from './utils/scene'
 import PortPreparation from './components/PortPreparation'
 import MonthClosing from './components/MonthClosing'
 import { getLevel, getRank } from './utils/rank'
+import MonthResult from './components/MonthResult'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -113,6 +114,7 @@ function App() {
   const monthToClose = months.find(
     (month) => month.status === 'open' && month.id < todayMonthId
   )
+  const monthToShow = months.find((month) => month.resultSeen === false)
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
     : 0
@@ -190,6 +192,14 @@ function App() {
     setMonths(newMonths)
   }
 
+  function handleResultSeen () {
+    const newMonths = months.map((month) =>
+      month.id === monthToShow.id ? { ...month, resultSeen: true} : month
+    )
+    localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
+    setMonths(newMonths)
+  }
+
   if (monthToClose) {
     return (
       <>
@@ -205,6 +215,17 @@ function App() {
           onReset={handleResetDate}
         />
       </>
+    )
+  }
+
+  if (monthToShow) {
+    return (
+      <MonthResult
+        reached={monthToShow.reached}
+        rankName={rank.name}
+        addition={rank.addition}
+        onContinue={handleResultSeen}
+      />
     )
   }
 
