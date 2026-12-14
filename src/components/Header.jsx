@@ -1,8 +1,7 @@
-function Header({ nickname }) {
+function Header({ nickname, rank }) {
     return (
         <header>
-          <h1>Pirat-økonomi</h1>
-          <p>Velkommen om bord, {nickname}!</p>
+          <h1>Velkommen om bord {rank} {nickname}!</h1>
         </header>
     )
 }
