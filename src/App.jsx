@@ -16,8 +16,10 @@ import { getLevel, getRank } from './utils/rank'
 import MonthResult from './components/MonthResult'
 import { getRecurringItems } from './utils/recurring'
 import { saveDemoData, clearAllData } from './utils/demo'
+import Intro from './components/Intro'
 
 function App() {
+  const [started, setStarted] = useState(false)
   const [profile, setProfile] = useState(() => {
     const saved = localStorage.getItem('pirat-okonomi-profile')
     return saved ? JSON.parse(saved) : null
@@ -80,6 +82,9 @@ function App() {
   }
 
   if (!profile) {
+    if (!started) {
+      return <Intro onStart={() => setStarted(true)} onDemo={handleLoadDemo} />
+    }
     return <Onboarding onDone={handleOnboardingDone} />
   }
 
