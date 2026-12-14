@@ -74,15 +74,8 @@ function App() {
       startCash: data.startCash,
       startGems: data.startGems,
     }
-    const firstMonth = {
-      id: (simulatedDate || getToday()).slice(0, 7),
-      goal: data.monthGoal,
-      status: 'open',
-    }
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
-    localStorage.setItem('pirat-okonomi-months', JSON.stringify([firstMonth]))
     setProfile(newProfile)
-    setMonths([firstMonth])
   }
 
   if (!profile) {

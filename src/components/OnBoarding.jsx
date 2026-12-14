@@ -3,7 +3,6 @@ import { useState } from 'react'
 function Onboarding({ onDone }) {
     const [nickname, setNickname] = useState('')
     const [goal, setGoal] = useState('')
-    const [monthGoal, setMonthGoal] = useState('')
     const [startCard, setStartCard] = useState('')
     const [startCash, setStartCash] = useState('')
     const [startGems, setStartGems] = useState('')
@@ -12,11 +11,9 @@ function Onboarding({ onDone }) {
         event.preventDefault()
         if (nickname.trim() === '') return
         if (Number(goal) <= 0) return
-        if (Number(monthGoal) <= 0) return
         onDone({
             nickname: nickname.trim(),
             goal: Number(goal),
-            monthGoal: Number(monthGoal),
             startCard: Number(startCard),
             startCash: Number(startCash),
             startGems: Number(startGems),
@@ -57,24 +54,6 @@ function Onboarding({ onDone }) {
                     </small>
             </div>
 
-            <div className="field">
-                <label htmlFor="monthGoal">Månedens mål</label>
-                <input
-                    id="monthGoal"
-                    type="number"
-                    min="0.01"
-                    step="0.01"
-                    required
-                    placeholder="Beløp"
-                    aria-describedby="monthGoal-hint"
-                    value={monthGoal}
-                    onChange={(event) => setMonthGoal(event.target.value)}
-                />
-                <small id="monthGoal-hint" className="hint">
-                    Hvor mye vil du spare denne måneden?
-                </small>
-            </div>
-
             <p>Hvor mye har du akkurat nå?</p>
 
             <div className="field">
@@ -82,7 +61,6 @@ function Onboarding({ onDone }) {
                 <input
                     id="startCard"
                     type="number"
-                    min="0.01"
                     step="0.01"
                     placeholder="Penger på bankkort"
                     aria-describedby="startCard-hint"
