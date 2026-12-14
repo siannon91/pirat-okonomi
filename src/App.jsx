@@ -15,6 +15,7 @@ import MonthClosing from './components/MonthClosing'
 import { getLevel, getRank } from './utils/rank'
 import MonthResult from './components/MonthResult'
 import { getRecurringItems } from './utils/recurring'
+import { saveDemoData, clearAllData } from './utils/demo'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -220,6 +221,18 @@ function App() {
     setMonths(newMonths)
   }
 
+  function handleLoadDemo() {
+    if (window.confirm('Dette erstatter alle dataene dine med demodata. Fortsette?')) {
+      saveDemoData()
+    }
+  }
+
+  function handleClearAll() {
+    if (window.confirm('Er du sikker på at du vil slette alt?')) {
+      clearAllData()
+    }
+  }
+
   if (monthToClose) {
     return (
       <>
@@ -234,6 +247,8 @@ function App() {
           onAdvanceDay={handleAdvanceDay}
           onNextMonth={handleNextMonth}
           onReset={handleResetDate}
+          onLoadDemo={handleLoadDemo}
+          onClearAll={handleClearAll}
         />
       </>
     )
@@ -263,6 +278,8 @@ function App() {
           onAdvanceDay={handleAdvanceDay}
           onNextMonth={handleNextMonth}
           onReset={handleResetDate}
+          onLoadDemo={handleLoadDemo}
+          onClearAll={handleClearAll}
         />
       </>
     )
@@ -317,6 +334,8 @@ function App() {
         onAdvanceDay={handleAdvanceDay}
         onNextMonth={handleNextMonth}
         onReset={handleResetDate}
+        onLoadDemo={handleLoadDemo}
+        onClearAll={handleClearAll}
       />
     </div>
   )
