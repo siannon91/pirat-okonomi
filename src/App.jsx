@@ -124,6 +124,19 @@ function App() {
   const totalSavings = calculateTotalSavings(movements, campaignStart, today)
   const level = getLevel(months, profile.goal, profile.jollyGoal)
   const rank = getRank(level)
+  const previousMonths = monthToShow ? months.filter((month) => month.id !== monthToShow.id) : []
+  const levelBefore = getLevel(previousMonths, profile.goal, profile.jollyGoal)
+  const totalAtResult = monthToShow ? (monthToShow.totalSavings || 0) : 0
+  const resultInfo = {
+    reached: monthToShow ? monthToShow.reached : false,
+    promoted: level > levelBefore,
+    level: level,
+    rankName: rank.name,
+    addition: rank.addition,
+    bottinoRemaining: Math.max(profile.goal - totalAtResult, 0),
+    jollyGoal: profile.jollyGoal,
+    jollyRemaining: profile.jollyGoal ? Math.max(profile.jollyGoal - totalAtResult, 0) : 0,
+  }
 
 
   function handleAdvanceDay() {
@@ -258,9 +271,7 @@ function App() {
   if (monthToShow) {
     return (
       <MonthResult
-        reached={monthToShow.reached}
-        rankName={rank.name}
-        addition={rank.addition}
+        info={resultInfo}
         onContinue={handleResultSeen}
       />
     )

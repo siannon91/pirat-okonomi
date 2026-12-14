@@ -1,7 +1,7 @@
 export function createDemoData() {
     const profile = {
         nickname: 'Demo-pirat',
-        goal: 12000,
+        goal: 13000,
         startCard: 2000,
         startCash: 300,
         startGems: 1000,
