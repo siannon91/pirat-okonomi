@@ -42,36 +42,37 @@ export function getResultMessage(info) {
         }
         return { title: 'Målet er nådd!', lines: lines }
     }
-}
 
-if (level === 12) {
+
+    if (level === 12) {
+        return {
+            title: 'Målet er nådd!',
+            lines: [
+                `Skipet kom trygt i havn. Du er Havets admiral, men det store byttet venter fortsatt: ${bottinoRemaining.toFixed(2)} gjenstår.`,
+                'Hold kursen, så blir du konge over de sju hav!',
+            ],
+        }
+    }
+
+    if (level === 13 && jollyGoal) {
+        return {
+            title: 'Målet er nådd!',
+            lines: [
+                `Skipet kom trygt i havn. Jolly Roger-skatten venter: ${jollyRemaining.toFixed(2)} gjenstår.`,
+                'Jakten fortsetter!',
+            ],
+        }
+    }
+
+    if (level === 13) {
+        return {
+            title: 'Målet er nådd!',
+            lines: ['Du er konge over de sju hav, og det store byttet er i havn. Neste måned kan du sikte høyere.'],
+        }
+    }
+
     return {
         title: 'Målet er nådd!',
-        lines: [
-            `Skipet kom trygt i havn. Du er Havets admiral, men det store byttet venter fortsatt: ${bottinoRemaining.toFixed(2)} gjenstår.`,
-            'Hold kursen, så blir du konge over de sju hav!',
-        ],
+        lines: ['Du er en levende legende. Skattekisten er full, og havet venter fortsatt!'],
     }
-}
-
-if (level === 13 && jollyGoal) {
-    return {
-        title: 'Målet er nådd!',
-        lines: [
-            `Skipet kom trygt i havn. Jolly Roger-skatten venter: ${jollyRemaining.toFixed(2)} gjenstår.`,
-            'Jakten fortsetter!',
-        ],
-    }
-}
-
-if (level === 13) {
-    return {
-        title: 'Målet er nådd!',
-        lines: ['Du er konge over de sju hav, og det store byttet er i havn. Neste måned kan du sikte høyere.'],
-    }
-}
-
-return {
-    title: 'Målet er nådd!',
-    lines: ['Du er en levende legende. Skattekisten er full, og havet venter fortsatt!'],
 }

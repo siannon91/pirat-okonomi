@@ -1,8 +1,10 @@
 import { useState } from 'react'
 
-function PortPreparation({ monthId, recurringItems = [], onConfirm }) {
+function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, savedSoFar = 0, onConfirm }) {
     const [goal, setGoal] = useState('')
     const [items, setItems] = useState(recurringItems)
+    const [jolly, setJolly] = useState('')
+    const [jollyError, setJollyError] = useState('')
 
     function handleChangeItem(id, field, value) {
         setItems(items.map((item) => (item.id === id ? { ...item, [field]: value } : item)))
@@ -14,8 +16,12 @@ function PortPreparation({ monthId, recurringItems = [], onConfirm }) {
 
     function handleSubmit(event) {
         event.preventDefault()
+        if (jolly !== '' && Number(jolly) <= savedSoFar) {
+            setJollyError('Skatten må være høyere enn det du har spart til nå.')
+            return
+        }
         if (Number(goal) <= 0) return
-        onConfirm(Number(goal), items)
+        onConfirm(Number(goal), items, jolly === '' ? null : Number(jolly))
     }
 
     return (
@@ -40,6 +46,21 @@ function PortPreparation({ monthId, recurringItems = [], onConfirm }) {
                     Hvor mye vil du spare denne måneden?
                 </small>
             </div>
+
+            {canSetJolly && (
+                <div>
+                    <label>
+                        Vil du sikte høyere?
+                        <input
+                            type="number"
+                            value={jolly}
+                            onChange={(e) => setJolly(e.target.value)}
+                        />
+                    </label>
+                    <p>Du har spart {savedSoFar} til nå. Velg et nytt skattemål som er høyere (valgfritt).</p>
+                    {jollyError && <p>{jollyError}</p>}
+                </div>
+            )}
 
             {items.length > 0 && (
                 <div>

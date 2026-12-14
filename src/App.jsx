@@ -137,7 +137,8 @@ function App() {
     jollyGoal: profile.jollyGoal,
     jollyRemaining: profile.jollyGoal ? Math.max(profile.jollyGoal - totalAtResult, 0) : 0,
   }
-
+  const savedSoFar = lastMonth ? (lastMonth.totalSavings || 0) : 0
+  const canSetJolly = savedSoFar >= profile.goal && !profile.jollyGoal
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -167,7 +168,7 @@ function App() {
     setScene({ id: id })
   }
 
-  function handleStartMonth(goal, items) {
+  function handleStartMonth(goal, items, jollyGoal) {
     const monthId = today.slice(0, 7)
     const newMonth = { id: monthId, goal: goal, status: 'open' }
     const newMonths = [...months, newMonth]
@@ -185,7 +186,11 @@ function App() {
       })
     const newMovements = [...movements, ...newItems]
 
-    console.log('items:', items.length, 'newItems:', newItems.length, 'totale movimenti:', newMovements.length)
+    if (jollyGoal) {
+      const newProfile = { ...profile, jollyGoal: jollyGoal }
+      setProfile(newProfile)
+      localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
+    }
 
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
     localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
@@ -284,6 +289,8 @@ function App() {
           monthId={today.slice(0, 7)}
           recurringItems={recurringItems}
           onConfirm={handleStartMonth}
+          canSetJolly={canSetJolly}
+          savedSoFar={savedSoFar}
         />
         <DemoControls
           today={today}
