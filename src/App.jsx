@@ -111,6 +111,11 @@ function App() {
   const monthToShow = months.find((month) => month.resultSeen === false)
   const lastMonth = months[months.length - 1]
   const recurringItems = lastMonth ? getRecurringItems(movements, lastMonth.id) : []
+  const closingMovements = monthToClose
+    ? movements
+      .filter((movement) => movement.date.slice(0, 7) === monthToClose.id)
+      .sort((a, b) => a.date.localeCompare(b.date))
+    : []
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
     : 0
@@ -222,6 +227,7 @@ function App() {
           monthId={monthToClose.id}
           expected={{ card: card, cash: cash, gems: gems }}
           onConfirm={handleCloseMonth}
+          monthMovements={closingMovements}
         />
         <DemoControls
           today={today}
