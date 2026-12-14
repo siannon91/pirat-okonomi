@@ -41,7 +41,6 @@ function Onboarding({ onDone }) {
                     <input
                         id="goal"
                         type="number"
-                        min="0.01"
                         step="0.01"
                         required
                         placeholder="Beløp"
@@ -50,7 +49,7 @@ function Onboarding({ onDone }) {
                         onChange={(event) => setGoal(event.target.value)}
                     />
                     <small id="goal-hint" className="hint">
-                        Hvor mye vil du spare i løpet av ett år?
+                        Hvor mye vil du spare til sammen?
                     </small>
             </div>
 
