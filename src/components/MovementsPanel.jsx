@@ -177,7 +177,9 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
             </form>
 
             <ul>
-                {movements.map((movement) => (
+                {movements
+                    .filter((movement) => movement.date.slice(0, 7) >= today.slice(0, 7))
+                    .map((movement) => (
                     <li key={movement.id}>
                         {movement.date}{' '}
                         {movement.type === 'transfer'

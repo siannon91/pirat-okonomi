@@ -14,6 +14,7 @@ import PortPreparation from './components/PortPreparation'
 import MonthClosing from './components/MonthClosing'
 import { getLevel, getRank } from './utils/rank'
 import MonthResult from './components/MonthResult'
+import { getRecurringItems } from './utils/recurring'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -63,7 +64,7 @@ function App() {
     localStorage.setItem('pirat-okonomi-movements',
       JSON.stringify(newMovements))
     setMovements(newMovements)
-    }
+  }
 
   function handleOnboardingDone(data) {
     const newProfile = {
@@ -115,11 +116,13 @@ function App() {
     (month) => month.status === 'open' && month.id < todayMonthId
   )
   const monthToShow = months.find((month) => month.resultSeen === false)
+  const lastMonth = months[months.length - 1]
+  const recurringItems = lastMonth ? getRecurringItems(movements, lastMonth.id) : []
   const monthSavings = currentMonth
     ? calculateMonthSavings(movements, currentMonth.id, today)
     : 0
   const campaignStart = months.length > 0 ? months[0].id : today.slice(0, 7)
-  const totalSavings = calculateTotalSavings(movements, campaignStart, today)  
+  const totalSavings = calculateTotalSavings(movements, campaignStart, today)
   const level = getLevel(months)
   const rank = getRank(level)
 
@@ -149,14 +152,33 @@ function App() {
   }
 
   function handleSelectEntry(id) {
-    setScene({id : id})
+    setScene({ id: id })
   }
 
-  function handleStartMonth(goal) {
-    const newMonth = { id: today.slice(0, 7), goal: goal, status: 'open' }
+  function handleStartMonth(goal, items) {
+    const monthId = today.slice(0, 7)
+    const newMonth = { id: monthId, goal: goal, status: 'open' }
     const newMonths = [...months, newMonth]
+    const lastDayNumber = getDaysInMonth(monthId)
+    const newItems = items
+      .filter((item) => Number(item.amount) > 0)
+      .map((item, index) => {
+        const day = Math.min(Math.max(Number(item.day) || 1, 1), lastDayNumber)
+        return {
+          ...item,
+          id: Date.now() + index,
+          date: `${monthId}-${String(day).padStart(2, '0')}`,
+          amount: Number(item.amount),
+        }
+      })
+    const newMovements = [...movements, ...newItems]
+
+    console.log('items:', items.length, 'newItems:', newItems.length, 'totale movimenti:', newMovements.length)
+
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
+    localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
     setMonths(newMonths)
+    setMovements(newMovements)
   }
 
   function handleCloseMonth(real) {
@@ -192,9 +214,9 @@ function App() {
     setMonths(newMonths)
   }
 
-  function handleResultSeen () {
+  function handleResultSeen() {
     const newMonths = months.map((month) =>
-      month.id === monthToShow.id ? { ...month, resultSeen: true} : month
+      month.id === monthToShow.id ? { ...month, resultSeen: true } : month
     )
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
     setMonths(newMonths)
@@ -232,7 +254,11 @@ function App() {
   if (!currentMonth) {
     return (
       <>
-        <PortPreparation monthId={today.slice(0, 7)} onConfirm={handleStartMonth} />
+        <PortPreparation
+          monthId={today.slice(0, 7)}
+          recurringItems={recurringItems}
+          onConfirm={handleStartMonth}
+        />
         <DemoControls
           today={today}
           onAdvanceDay={handleAdvanceDay}
@@ -282,7 +308,7 @@ function App() {
       </div>
       <div className="area-logbook">
         <Logbook
-          entries={logbookEntries} 
+          entries={logbookEntries}
           selectedDate={selectedDate}
           onSelectEntry={handleSelectEntry}
         />
