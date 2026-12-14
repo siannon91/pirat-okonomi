@@ -179,8 +179,10 @@ function App() {
       })
     }
     const newMovements = [...movements, ...adjustments]
+    const savings = Math.round(calculateMonthSavings(newMovements, monthToClose.id, today) * 100) / 100
+    const reached = savings >= monthToClose.goal
     const newMonths = months.map((month) =>
-      month.id === monthToClose.id ? { ...month, status: 'closed' } : month
+      month.id === monthToClose.id ? { ...month, status: 'closed', savings: savings, reached: reached, resultSeen: false } : month
     )
     localStorage.setItem('pirat-okonomi-movements', JSON.stringify(newMovements))
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(newMonths))
