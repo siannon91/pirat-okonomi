@@ -12,6 +12,7 @@ import { calculateMonthSavings, calculateTotalSavings } from './utils/savings'
 import { SCENE_TIME } from './utils/scene'
 import PortPreparation from './components/PortPreparation'
 import MonthClosing from './components/MonthClosing'
+import { getLevel, getRank } from './utils/rank'
 
 function App() {
   const [profile, setProfile] = useState(() => {
@@ -117,6 +118,9 @@ function App() {
     : 0
   const campaignStart = months.length > 0 ? months[0].id : today.slice(0, 7)
   const totalSavings = calculateTotalSavings(movements, campaignStart, today)  
+  const level = getLevel(months)
+  const rank = getRank(level)
+
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -219,7 +223,7 @@ function App() {
   return (
     <div className="app">
       <div className="area-header">
-        <Header nickname={profile.nickname} />
+        <Header nickname={profile.nickname} rank={rank.name} />
       </div>
       <div className="area-movements">
         <MovementsPanel
