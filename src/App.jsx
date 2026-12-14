@@ -256,6 +256,7 @@ function App() {
           onDelete={handleDeleteMovement}
           today={today}
           startBalances={startBalances}
+          months={months}
         />
       </div>
       <div className="area-game">

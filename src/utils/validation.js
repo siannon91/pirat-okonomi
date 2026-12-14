@@ -21,3 +21,8 @@ export function getOverdrawError(movement, movements, startBalances) {
 
     return ''
 }
+
+export function isMonthClosed(date, months) {
+    const monthId = date.slice(0, 7)
+    return months.some((month) => month.id === monthId && month.status === 'closed')
+}

@@ -1,26 +1,26 @@
 import { useState, useEffect } from 'react'
 import { themes, getThemeLabel } from '../data/themes'
 import { getTransferTarget } from '../utils/balances'
-import { getOverdrawError } from '../utils/validation'
+import { getOverdrawError, isMonthClosed } from '../utils/validation'
 
-function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalances }) {
+function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalances, months }) {
     const [type, setType] = useState('expense')
     const [account, setAccount] = useState('card')
     const [direction, setDirection] = useState('card>cash')
-    const [date, setDate] = useState(today)    
+    const [date, setDate] = useState(today)
     const [amount, setAmount] = useState('')
     const [description, setDescription] = useState('')
     const [editingId, setEditingId] = useState(null)
     const [theme, setTheme] = useState('')
     const [formError, setFormError] = useState('')
     const [recurring, setRecurring] = useState(false)
-    
+
     useEffect(() => {
         setDate(today)
     }, [today])
-    
+
     const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
-    
+
     function handleTypeChange(newType) {
         setType(newType)
         setTheme('')
@@ -74,6 +74,11 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
             recurring: recurring,
         }
 
+        if (isMonthClosed(date, months)) {
+            setFormError('Denne måneden er lukket')
+            return
+        }
+
         const error = getOverdrawError(movement, movements, startBalances)
         if (error) {
             setFormError(error)
@@ -107,19 +112,19 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                     <option value="transfer">Overføring</option>
                 </select>
                 {type === 'transfer' ? (
-                        <select value={direction} onChange={(event) => setDirection(event.target.value)}>
-                            <option value="card>cash">Kort → Kontanter</option>
-                            <option value="cash>card">Kontanter → Kort</option>
-                            <option value="card>gems">Kort → Edelstener</option>
-                            <option value="gems>card">Edelstener → Kort</option>
-                        </select>
-                    ) : (
-                        <select value={account} onChange={(event) => setAccount(event.target.value)}>
-                            <option value="card">Kort (dobloner)</option>
-                            <option value="cash">Kontanter (gullbarrer)</option>
-                        </select>
-                    )}
-                    {type !== 'transfer' && (
+                    <select value={direction} onChange={(event) => setDirection(event.target.value)}>
+                        <option value="card>cash">Kort → Kontanter</option>
+                        <option value="cash>card">Kontanter → Kort</option>
+                        <option value="card>gems">Kort → Edelstener</option>
+                        <option value="gems>card">Edelstener → Kort</option>
+                    </select>
+                ) : (
+                    <select value={account} onChange={(event) => setAccount(event.target.value)}>
+                        <option value="card">Kort (dobloner)</option>
+                        <option value="cash">Kontanter (gullbarrer)</option>
+                    </select>
+                )}
+                {type !== 'transfer' && (
                     <select value={theme} onChange={(event) => setTheme(event.target.value)}>
                         <option value="">Tema (valgfritt)</option>
                         {themes
@@ -187,22 +192,27 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                 </span>{' '}
                             </>
                         )}
-                        <button
-                            type="button"
-                            onClick={() => handleStartEdit(movement)}
-                            title="Rediger"
-                            aria-label="Rediger"
-                        >
-                            ✎
-                        </button>{' '}
-                        <button
-                            type="button"
-                            onClick={() => onDelete(movement.id)}
-                            title="Slett"
-                            aria-label="Slett"
-                        >
-                            ✘
-                        </button>
+
+                        {!isMonthClosed(movement.date, months) && (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => handleStartEdit(movement)}
+                                    title="Rediger"
+                                    aria-label="Rediger"
+                                >
+                                    ✎
+                                </button>{' '}
+                                <button
+                                    type="button"
+                                    onClick={() => onDelete(movement.id)}
+                                    title="Slett"
+                                    aria-label="Slett"
+                                >
+                                    ✘
+                                </button>
+                            </>
+                        )}
                     </li>
                 ))}
             </ul>
