@@ -139,6 +139,7 @@ function App() {
   }
   const savedSoFar = lastMonth ? (lastMonth.totalSavings || 0) : 0
   const canSetJolly = savedSoFar >= profile.goal && !profile.jollyGoal
+  const canEditGoal = savedSoFar < profile.goal
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -168,7 +169,7 @@ function App() {
     setScene({ id: id })
   }
 
-  function handleStartMonth(goal, items, jollyGoal) {
+  function handleStartMonth(goal, items, jollyGoal, newGoal) {
     const monthId = today.slice(0, 7)
     const newMonth = { id: monthId, goal: goal, status: 'open' }
     const newMonths = [...months, newMonth]
@@ -188,6 +189,12 @@ function App() {
 
     if (jollyGoal) {
       const newProfile = { ...profile, jollyGoal: jollyGoal }
+      setProfile(newProfile)
+      localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
+    }
+
+    if (newGoal && newGoal !== profile.goal) {
+      const newProfile = { ...profile, goal: newGoal }
       setProfile(newProfile)
       localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
     }
@@ -291,6 +298,8 @@ function App() {
           onConfirm={handleStartMonth}
           canSetJolly={canSetJolly}
           savedSoFar={savedSoFar}
+          canEditGoal={canEditGoal}
+          bigGoal={profile.goal}
         />
         <DemoControls
           today={today}

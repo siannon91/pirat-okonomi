@@ -1,10 +1,12 @@
 import { useState } from 'react'
 
-function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, savedSoFar = 0, onConfirm }) {
+function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, canEditGoal = false, bigGoal = 0, savedSoFar = 0, onConfirm }) {
     const [goal, setGoal] = useState('')
     const [items, setItems] = useState(recurringItems)
     const [jolly, setJolly] = useState('')
     const [jollyError, setJollyError] = useState('')
+    const [newBigGoal, setNewBigGoal] = useState(String(bigGoal))
+    const [goalError, setGoalError] = useState('')
 
     function handleChangeItem(id, field, value) {
         setItems(items.map((item) => (item.id === id ? { ...item, [field]: value } : item)))
@@ -16,12 +18,16 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, sa
 
     function handleSubmit(event) {
         event.preventDefault()
+        if (canEditGoal && Number(newBigGoal) <= savedSoFar) {
+            setGoalError('Målet må være høyere enn det du har spart til nå.')
+            return
+        }
         if (jolly !== '' && Number(jolly) <= savedSoFar) {
             setJollyError('Skatten må være høyere enn det du har spart til nå.')
             return
         }
         if (Number(goal) <= 0) return
-        onConfirm(Number(goal), items, jolly === '' ? null : Number(jolly))
+        onConfirm(Number(goal), items, jolly === '' ? null : Number(jolly), canEditGoal ? Number(newBigGoal) : null)
     }
 
     return (
@@ -46,6 +52,21 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, sa
                     Hvor mye vil du spare denne måneden?
                 </small>
             </div>
+
+            {canEditGoal && (
+                <div>
+                    <label>
+                        Det store byttet
+                        <input
+                            type="number"
+                            value={newBigGoal}
+                            onChange={(e) => setNewBigGoal(e.target.value)}
+                        />
+                    </label>
+                    <p>Du kan endre målet til du har nådd det.</p>
+                    {goalError && <p>{goalError}</p>}
+                </div>
+            )}
 
             {canSetJolly && (
                 <div>
