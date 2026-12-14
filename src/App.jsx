@@ -340,6 +340,8 @@ function App() {
           totalSavings={totalSavings}
           sceneMovement={sceneMovement}
           sceneQueue={sceneQueue}
+          jollyGoal={profile.jollyGoal}
+          level={level}
         />
       </div>
       <div className="area-map">

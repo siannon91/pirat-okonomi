@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils/scene'
 
 
-function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, totalSavings, sceneMovement, sceneQueue }) {
+function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, level, totalSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
     const [isShowing, setIsShowing] = useState(false)
 
@@ -27,10 +27,23 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, totalSavi
 
     useEffect(() => {
         if (hasManualScene) setIsShowing(false)
-     }, [hasManualScene])
+    }, [hasManualScene])
 
     const autoMovement = isShowing && queueLength > 0 ? sceneQueue[index % queueLength] : null
     const currentMovement = sceneMovement || autoMovement
+
+    let goalText
+    if (level === 14) {
+        goalText = 'Du er en legende! Alle skattene er funnet.'
+    } else if (jollyGoal) {
+        goalText = totalSavings >= jollyGoal
+            ? 'Jolly Roger-skatten er nådd (bekreftes ved månedens slutt)'
+            : `Igjen til Jolly Roger-skatten: ${(jollyGoal - totalSavings).toFixed(2)}`
+    } else {
+        goalText = totalSavings >= goal
+            ? 'Det store byttet er nådd (bekreftes ved månedens slutt)'
+            : `Igjen til det store byttet: ${(goal - totalSavings).toFixed(2)}`
+    }
 
     return (
         <section>
@@ -43,16 +56,14 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, totalSavi
                 <p>Gullbarrer: {cash.toFixed(2)}</p>
                 <p>Edelstener: {gems.toFixed(2)}</p>
                 <p>
-                    {totalSavings >= goal
-                        ? 'Det store byttet er nådd (bekreftes ved månedens slutt)'
-                        : `Igjen til det store byttet: ${(goal - totalSavings).toFixed(2)}`}
+                    {goalText}
                 </p>
                 {monthGoal !== null && (
                     <div>
                         <p>Månedens mål: {monthSavings.toFixed(2)} / {monthGoal.toFixed(2)}</p>
                         <progress value={Math.max(0, monthSavings)} max={monthGoal} />
                     </div>
-                )} 
+                )}
             </div>
         </section>
     )
