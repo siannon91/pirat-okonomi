@@ -41,7 +41,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form  className="screen" onSubmit={handleSubmit}>
             <h1>Forberedelse i havnen</h1>
             <p>Ny måned: {monthId}</p>
 

@@ -123,9 +123,15 @@ h1, h2 {
 }
 
 .ship-frame {
-  border: 4px solid var(--wood);
+  background-color: var(--wood-dark);
+  color: var(--parchment);
+  text-align: center;
   min-height: 200px;
   padding: 8px;
+  border: 8px solid var(--wood);
+  border-radius: 12px;
+  outline: 3px solid var(--gold);
+  outline-offset: -5px;
 }
 
 .aura-red {
@@ -186,3 +192,53 @@ h1, h2 {
   margin: 0 auto;
   image-rendering: pixelated;
 }
+
+.screen {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 24px;
+  background-color: var(--parchment);
+  color: var(--ink);
+  border: 4px solid var(--wood);
+  border-radius: 8px;
+}
+
+button {
+  font-family: "Pirata", serif;
+  font-size: 1.1rem;
+  padding: 4px 12px;
+  background-color: #7a1e2c;
+  color: var(--parchment);
+  border: 3px solid var(--wood-dark);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #94283a;
+  border-color: var(--gold);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 6px 8px;
+  background-color: #fff8e6;
+  color: var(--ink);
+  border: 2px solid var(--wood);
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--gold);
+}
+

@@ -35,7 +35,7 @@ function MonthClosing({ monthId, expected, monthMovements, onConfirm }) {
     const saved = income - expenses
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form  className="screen" onSubmit={handleSubmit}>
             <h1>Månedens slutt</h1>
             <p>Måned: {monthId}</p>
             <h2>Oppsummering</h2>

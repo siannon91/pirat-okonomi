@@ -21,7 +21,7 @@ function Onboarding({ onDone }) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form  className="screen" onSubmit={handleSubmit}>
             <h1>Velkommen, pirat!</h1>
 
             <div className="field">

@@ -1,6 +1,6 @@
 function Intro({ onStart, onDemo }) {
     return (
-        <div>
+        <div className="screen">
             <h1>Piratskattejakt</h1>
             <h2>Fyll skattekisten. Bli en legende på de sju hav.</h2>
 
