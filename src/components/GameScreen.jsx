@@ -5,6 +5,8 @@ import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils
 function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, level, totalSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
     const [isShowing, setIsShowing] = useState(false)
+    const [frame, setFrame] = useState('a')
+    const [shipMissing, setShipMissing] = useState(false)
 
     const hasManualScene = sceneMovement !== null
     const queueLength = sceneQueue.length
@@ -29,6 +31,19 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
         if (hasManualScene) setIsShowing(false)
     }, [hasManualScene])
 
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setFrame((current) => (current === 'a' ? 'b' : 'a'))
+        }, 600)
+        return () => clearInterval(timer)
+    }, [])
+
+    useEffect(() => {
+        setShipMissing(false)
+    }, [level])
+
+    const shipSrc = `${import.meta.env.BASE_URL}ships/ship-${String(level).padStart(2, '0')}-${frame}.jpeg`
+
     const autoMovement = isShowing && queueLength > 0 ? sceneQueue[index % queueLength] : null
     const currentMovement = sceneMovement || autoMovement
 
@@ -48,7 +63,16 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
     return (
         <section>
             <div className={`ship-frame ${getAuraClass(currentMovement)}`}>
-                <p>Her kommer skipet</p>
+                {shipMissing ? (
+                    <p>Her kommer skipet</p>
+                ) : (
+                    <img
+                        className="ship-image"
+                        src={shipSrc}
+                        alt={`Skip, nivå ${level}`}
+                        onError={() => setShipMissing(true)}
+                    />
+                )}
                 {currentMovement && <p>{getSceneText(currentMovement)}</p>}
             </div>
             <div>

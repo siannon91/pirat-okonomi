@@ -26,31 +26,31 @@ function Onboarding({ onDone }) {
 
             <div className="field">
                 <label htmlFor="nickname">Velg piratnavnet ditt</label>
-                    <input
-                        id="nickname"
-                        type="text"
-                        required
-                        placeholder="Piratnavn"
-                        value={nickname}
-                        onChange={(event) => setNickname(event.target.value)}
-            />
+                <input
+                    id="nickname"
+                    type="text"
+                    required
+                    placeholder="Piratnavn"
+                    value={nickname}
+                    onChange={(event) => setNickname(event.target.value)}
+                />
             </div>
 
             <div className="field">
                 <label htmlFor="goal">Det store byttet</label>
-                    <input
-                        id="goal"
-                        type="number"
-                        step="0.01"
-                        required
-                        placeholder="Beløp"
-                        aria-describedby="goal-hint"
-                        value={goal}
-                        onChange={(event) => setGoal(event.target.value)}
-                    />
-                    <small id="goal-hint" className="hint">
-                        Hvor mye vil du spare til sammen?
-                    </small>
+                <input
+                    id="goal"
+                    type="number"
+                    step="0.01"
+                    required
+                    placeholder="Beløp"
+                    aria-describedby="goal-hint"
+                    value={goal}
+                    onChange={(event) => setGoal(event.target.value)}
+                />
+                <small id="goal-hint" className="hint">
+                    Hvor mye vil du spare til sammen?
+                </small>
             </div>
 
             <p>Hvor mye har du akkurat nå?</p>
@@ -106,6 +106,7 @@ function Onboarding({ onDone }) {
             </div>
 
             <button type="submit">Gå om bord</button>
+            <button type="button" onClick={onBack}>Tilbake til intro</button>
         </form>
     )
 }

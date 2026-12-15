@@ -86,7 +86,12 @@ function App() {
     if (!started) {
       return <Intro onStart={() => setStarted(true)} onDemo={handleLoadDemo} />
     }
-    return <Onboarding onDone={handleOnboardingDone} />
+    return (
+      <Onboarding
+        onDone={handleOnboardingDone}
+        onBack={() => setStarted(false)}
+      />
+    )
   }
 
   const today = simulatedDate || getToday()

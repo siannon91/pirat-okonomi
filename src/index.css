@@ -146,3 +146,11 @@ h1 {
 .field:focus-within .hint {
   display: block;
 }
+
+.ship-image {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
