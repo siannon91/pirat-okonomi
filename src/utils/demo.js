@@ -55,6 +55,7 @@ export function saveDemoData() {
     localStorage.setItem('pirat-okonomi-movements', JSON.stringify(data.movements))
     localStorage.setItem('pirat-okonomi-months', JSON.stringify(data.months))
     localStorage.setItem('pirat-okonomi-sim-date', data.simDate)
+    localStorage.setItem('pirat-okonomi-demo', 'true')
     window.location.reload()
 }
 
@@ -62,5 +63,6 @@ export function clearAllData() {
     for (const key of STORAGE_KEYS) {
         localStorage.removeItem(key)
     }
+    localStorage.removeItem('pirat-okonomi-demo')
     window.location.reload()
 }

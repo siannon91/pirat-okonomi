@@ -145,6 +145,7 @@ function App() {
   const savedSoFar = lastMonth ? (lastMonth.totalSavings || 0) : 0
   const canSetJolly = savedSoFar >= profile.goal && !profile.jollyGoal
   const canEditGoal = savedSoFar < profile.goal
+  const isDemo = localStorage.getItem('pirat-okonomi-demo') === 'true'
 
   function handleAdvanceDay() {
     const newDate = addDays(today, 1)
@@ -259,7 +260,7 @@ function App() {
   }
 
   function handleClearAll() {
-    if (window.confirm('Er du sikker på at du vil slette alt?')) {
+    if (isDemo || window.confirm('Er du sikker på at du vil slette alt?')) {
       clearAllData()
     }
   }
@@ -278,8 +279,8 @@ function App() {
           onAdvanceDay={handleAdvanceDay}
           onNextMonth={handleNextMonth}
           onReset={handleResetDate}
-          onLoadDemo={handleLoadDemo}
           onClearAll={handleClearAll}
+          isDemo={isDemo}
         />
       </>
     )
@@ -311,8 +312,8 @@ function App() {
           onAdvanceDay={handleAdvanceDay}
           onNextMonth={handleNextMonth}
           onReset={handleResetDate}
-          onLoadDemo={handleLoadDemo}
           onClearAll={handleClearAll}
+          isDemo={isDemo}
         />
       </>
     )
@@ -369,8 +370,8 @@ function App() {
         onAdvanceDay={handleAdvanceDay}
         onNextMonth={handleNextMonth}
         onReset={handleResetDate}
-        onLoadDemo={handleLoadDemo}
         onClearAll={handleClearAll}
+        isDemo={isDemo}
       />
     </div>
   )
