@@ -18,16 +18,26 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
 
     function handleSubmit(event) {
         event.preventDefault()
+        setGoalError('')
+        setJollyError('')
+
         if (canEditGoal && Number(newBigGoal) <= savedSoFar) {
             setGoalError('Målet må være høyere enn det du har spart til nå.')
             return
         }
-        if (jolly !== '' && Number(jolly) <= savedSoFar) {
-            setJollyError('Skatten må være høyere enn det du har spart til nå.')
+        if (jolly !== '' && Number(jolly) <= 0) {
+            setJollyError('Beløpet må være større enn 0.')
             return
         }
-        if (Number(goal) <= 0) return
-        onConfirm(Number(goal), items, jolly === '' ? null : Number(jolly), canEditGoal ? Number(newBigGoal) : null)
+        if (jolly !== '' && !window.confirm(`Vil du sette seil for å erobre Jolly Roger-skatten og få ${jolly} til?`)) {
+            return
+        }
+        onConfirm(
+            Number(goal),
+            items,
+            jolly === '' ? null : Math.round((savedSoFar + Number(jolly)) * 100) / 100,
+            canEditGoal ? Number(newBigGoal) : null
+        )
     }
 
     return (
@@ -71,14 +81,13 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
             {canSetJolly && (
                 <div>
                     <label>
-                        Vil du sikte høyere?
+                        <p>I skattekisten din ligger det {savedSoFar}. Vil du sikte høyere og nå et nytt mål? (valgfritt)</p>
                         <input
                             type="number"
                             value={jolly}
                             onChange={(e) => setJolly(e.target.value)}
                         />
                     </label>
-                    <p>Du har spart {savedSoFar} til nå. Velg et nytt skattemål som er høyere (valgfritt).</p>
                     {jollyError && <p>{jollyError}</p>}
                 </div>
             )}
