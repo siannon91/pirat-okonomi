@@ -17,6 +17,7 @@ import MonthResult from './components/MonthResult'
 import { getRecurringItems } from './utils/recurring'
 import { saveDemoData, clearAllData } from './utils/demo'
 import Intro from './components/Intro'
+import FinalScreen from './components/FinalScreen'
 
 function App() {
   const [started, setStarted] = useState(false)
@@ -254,9 +255,13 @@ function App() {
   }
 
   function handleLoadDemo() {
-    if (window.confirm('Dette erstatter alle dataene dine med demodata. Fortsette?')) {
-      saveDemoData()
-    }
+    saveDemoData()
+  }
+
+  function handleFinalContinue() {
+    const newProfile = { ...profile, finalSeen: true }
+    setProfile(newProfile)
+    localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
   }
 
   function handleClearAll() {
@@ -293,6 +298,10 @@ function App() {
         onContinue={handleResultSeen}
       />
     )
+  }
+
+  if (level === 14 && !profile.finalSeen) {
+    return <FinalScreen onContinue={handleFinalContinue} onRestart={handleClearAll} />
   }
 
   if (!currentMonth) {
