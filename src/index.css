@@ -242,3 +242,43 @@ textarea:focus {
   outline: 3px solid var(--gold);
 }
 
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -20px;
+  background-color: rgba(200, 240, 255, 0.4);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.8);
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  animation-name: bubble-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 800px), (prefers-reduced-motion: reduce) {
+  .bubbles {
+    display: none;
+  }
+}
+
