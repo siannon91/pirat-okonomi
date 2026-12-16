@@ -290,3 +290,40 @@ textarea:focus {
   image-rendering: pixelated;
 }
 
+.stall {
+  position: relative;
+  width: min(100%, 70vh);
+  aspect-ratio: 502 / 684;
+  margin: 0 auto;
+}
+
+.stall-window {
+  position: absolute;
+  left: 24.5%;
+  top: 22.2%;
+  width: 55%;
+  height: 39.8%;
+  background: var(--sea-blue);
+  overflow: hidden;
+}
+
+.stall-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.stall-window .ship-frame,
+.stall-window .ship-image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.stall-window .ship-image {
+  object-fit: cover;
+}
+

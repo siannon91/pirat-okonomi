@@ -65,6 +65,8 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
 
     return (
         <section>
+<div className="stall">
+<div className="stall-window">
             <div className={`ship-frame ${getAuraClass(currentMovement)}`}>
                 {showTheme ? (
                     <img
@@ -85,6 +87,9 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                 )}
                 {currentMovement && <p>{getSceneText(currentMovement)}</p>}
             </div>
+</div>
+<img className="stall-img" src={`${import.meta.env.BASE_URL}ui/center.png`} alt="" />
+</div>
             <div>
                 <p>Dobloner: {card.toFixed(2)}</p>
                 <p>Gullbarrer: {cash.toFixed(2)}</p>
