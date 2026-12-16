@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils/scene'
 
 
-function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, level, totalSavings, sceneMovement, sceneQueue }) {
+function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, level, nickname, rank, totalSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
     const [isShowing, setIsShowing] = useState(false)
     const [frame, setFrame] = useState('a')
@@ -65,31 +65,32 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
 
     return (
         <section>
-<div className="stall">
-<div className="stall-window">
-            <div className={`ship-frame ${getAuraClass(currentMovement)}`}>
-                {showTheme ? (
-                    <img
-                        className="ship-image theme-image"
-                        src={`${import.meta.env.BASE_URL}themes/${themeId}.jpg`}
-                        alt={`Scene: ${themeId}`}
-                        onError={() => setMissingTheme(themeId)}
-                    />
-                ) : shipMissing ? (
-                    <p>Her kommer skipet</p>
-                ) : (
-                    <img
-                        className="ship-image"
-                        src={shipSrc}
-                        alt={`Skip, nivå ${level}`}
-                        onError={() => setShipMissing(true)}
-                    />
-                )}
-                {currentMovement && <p>{getSceneText(currentMovement)}</p>}
+            <div className="stall">
+                <div className="stall-window">
+                    <div className={`ship-frame ${getAuraClass(currentMovement)}`}>
+                        {showTheme ? (
+                            <img
+                                className="ship-image theme-image"
+                                src={`${import.meta.env.BASE_URL}themes/${themeId}.jpg`}
+                                alt={`Scene: ${themeId}`}
+                                onError={() => setMissingTheme(themeId)}
+                            />
+                        ) : shipMissing ? (
+                            <p>Her kommer skipet</p>
+                        ) : (
+                            <img
+                                className="ship-image"
+                                src={shipSrc}
+                                alt={`Skip, nivå ${level}`}
+                                onError={() => setShipMissing(true)}
+                            />
+                        )}
+                        {currentMovement && <p>{getSceneText(currentMovement)}</p>}
+                    </div>
+                </div>
+                <img className="stall-img" src={`${import.meta.env.BASE_URL}ui/center.png`} alt="" />
+            <h1 className="stall-title">Velkommen om bord {rank} {nickname}!</h1>
             </div>
-</div>
-<img className="stall-img" src={`${import.meta.env.BASE_URL}ui/center.png`} alt="" />
-</div>
             <div>
                 <p>Dobloner: {card.toFixed(2)}</p>
                 <p>Gullbarrer: {cash.toFixed(2)}</p>

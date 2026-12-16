@@ -336,7 +336,7 @@ function App() {
   return (
     <div className="app">
       <div className="area-header">
-        <Header nickname={profile.nickname} rank={rank.name} level={level} />
+
       </div>
       <div className="area-movements">
         <MovementsPanel
@@ -362,6 +362,8 @@ function App() {
           sceneQueue={sceneQueue}
           jollyGoal={profile.jollyGoal}
           level={level}
+          nickname={profile.nickname}
+          rank={rank.name}
         />
       </div>
       <div className="area-map">
