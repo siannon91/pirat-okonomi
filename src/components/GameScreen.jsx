@@ -90,14 +90,15 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                 </div>
                 <img className="stall-img" src={`${import.meta.env.BASE_URL}ui/center.png`} alt="" />
             <h1 className="stall-title">Velkommen om bord {rank} {nickname}!</h1>
-            </div>
-            <div>
+            
+            <div className="stall-front">
                 <p>Dobloner: {card.toFixed(2)}</p>
                 <p>Gullbarrer: {cash.toFixed(2)}</p>
                 <p>Edelstener: {gems.toFixed(2)}</p>
                 <p>
                     {goalText}
                 </p>
+                
                 {monthGoal !== null && (
                     <div>
                         <p>Månedens mål: {monthSavings.toFixed(2)} / {monthGoal.toFixed(2)}</p>
@@ -105,6 +106,7 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                     </div>
                 )}
             </div>
+             </div>
         </section>
     )
 }

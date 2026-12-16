@@ -335,9 +335,7 @@ function App() {
 
   return (
     <div className="app">
-      <div className="area-header">
 
-      </div>
       <div className="area-movements">
         <MovementsPanel
           movements={movements}
