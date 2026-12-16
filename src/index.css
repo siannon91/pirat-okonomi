@@ -337,7 +337,8 @@ textarea:focus {
   color: var(--ink);
 }
 
-.app > .area-game {
+.app > .area-game,
+.app > .area-movements {
   background: none;
   border: none;
   box-shadow: none;
@@ -367,4 +368,34 @@ textarea:focus {
 
 .stall-front progress {
   width: 80%;
+}
+
+.sign {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 326 / 238;
+}
+
+.sign-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.sign-title {
+  position: absolute;
+  left: 6%;
+  top: 55%;
+  width: 88%;
+  height: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0;
+  font-size: 8cqw;
+  color: var(--parchment);
 }

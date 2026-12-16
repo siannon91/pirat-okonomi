@@ -103,7 +103,10 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
 
     return (
         <aside>
-            <h2>Inntekter og utgifter</h2>
+            <div className="sign">
+                <img className="sign-img" src={`${import.meta.env.BASE_URL}ui/sign.png`} alt="" />
+            <h2 className="sign-title">Inntekter og utgifter</h2>
+            </div>
 
             <form onSubmit={handleSubmit}>
                 <select value={type} onChange={(event) => handleTypeChange(event.target.value)}>
