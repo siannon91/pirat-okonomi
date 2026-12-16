@@ -365,12 +365,23 @@ function App() {
         />
       </div>
       <div className="area-map">
-        <PathMap
-          monthId={today.slice(0, 7)}
-          today={today}
-          selectedDate={selectedDate}
-          onSelectDay={handleSelectDay}
-        />
+        <div className="wheel-map">
+          <div className="wheel-avatar">
+            <img
+              src={`${import.meta.env.BASE_URL}avatars/avatar-${String(level).padStart(2, '0')}.png`}
+              alt={`Avatar, nivå ${level}`}
+            />
+          </div>
+          <img className="wheel-img" src={`${import.meta.env.BASE_URL}ui/wheel-map.png`} alt="" />
+          <div className="wheel-content">
+            <PathMap
+              monthId={today.slice(0, 7)}
+              today={today}
+              selectedDate={selectedDate}
+              onSelectDay={handleSelectDay}
+            />
+          </div>
+        </div>
       </div>
       <div className="area-logbook">
         <Logbook
