@@ -384,11 +384,16 @@ function App() {
         </div>
       </div>
       <div className="area-logbook">
-        <Logbook
-          entries={logbookEntries}
-          selectedDate={selectedDate}
-          onSelectEntry={handleSelectEntry}
-        />
+        <div className="log-frame">
+          <img className="log-img" src={`${import.meta.env.BASE_URL}ui/log.png`} alt="" />
+          <div className="log-content">
+            <Logbook
+              entries={logbookEntries}
+              selectedDate={selectedDate}
+              onSelectEntry={handleSelectEntry}
+            />
+          </div>
+        </div>
       </div>
       <DemoControls
         today={today}
