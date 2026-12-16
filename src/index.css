@@ -282,3 +282,11 @@ textarea:focus {
   }
 }
 
+.avatar {
+  height: 100px;
+  width: auto;
+  border: 2px solid var(--wood-dark);
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+

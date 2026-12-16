@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function Onboarding({ onDone }) {
+function Onboarding({ onDone, onBack }) {
     const [nickname, setNickname] = useState('')
     const [goal, setGoal] = useState('')
     const [startCard, setStartCard] = useState('')
