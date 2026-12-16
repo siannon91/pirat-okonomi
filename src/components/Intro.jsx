@@ -1,22 +1,25 @@
 function Intro({ onStart, onDemo }) {
     return (
-        <div className="screen">
-            <h1>Piratskattejakt</h1>
-            <h2>Fyll skattekisten. Bli en legende på de sju hav.</h2>
+        <div className="intro">
+            <img className="intro-img" src={`${import.meta.env.BASE_URL}ui/intro.png`} alt="" />
+            <div className="intro-content">
+                <h1>Piratskattejakt</h1>
+                <h2>Fyll skattekisten. Bli en legende på de sju hav.</h2>
 
-            <p>Sett seil på eventyret, øk skatten din og nå målene dine.</p>
-            <p>Hold oversikt over skattekisten din: dobloner (penger i banken), gullbarrer (kontanter) og edelstener (andre kontoer eller nødfond).</p>
-            <p>Sett målet for hver måned, og det store byttet du drømmer om å nå over flere måneder.</p>
-            <p>Før inn inntekter og utgifter, stig i grad og se skipet og berømmelsen din vokse.</p>
-            <p>Hver måned gjør du opp status og justerer kursen.</p>
-            <p>Alt blir skrevet ned i loggboken din.</p>
-            <p>Velg mellom flere temaer for en enda mer levende opplevelse.</p>
-            <p>Start reisen og bli en legendarisk pirat!</p>
+                <p>Sett seil på eventyret, øk skatten din og nå målene dine.</p>
+                <p>Hold oversikt over skattekisten din: dobloner (penger i banken), gullbarrer (kontanter) og edelstener (andre kontoer eller nødfond).</p>
+                <p>Sett målet for hver måned, og det store byttet du drømmer om å nå over flere måneder.</p>
+                <p>Før inn inntekter og utgifter, stig i grad og se skipet og berømmelsen din vokse.</p>
+                <p>Hver måned gjør du opp status og justerer kursen.</p>
+                <p>Alt blir skrevet ned i loggboken din.</p>
+                <p>Velg mellom flere temaer for en enda mer levende opplevelse.</p>
+                <p>Start reisen og bli en legendarisk pirat!</p>
 
-            <button onClick={onStart}>Start reisen</button>
-            <button onClick={onDemo}>Last inn demo</button>
-            <p>Prøv en ferdig reise med eksempeldata.</p>
-            <p>Dataene dine lagres kun i nettleseren din. Ingen konto trengs.</p>
+                <button onClick={onStart}>Start reisen</button>
+                <button onClick={onDemo}>Last inn demo</button>
+                <p>Prøv en ferdig reise med eksempeldata.</p>
+                <p>Dataene dine lagres kun i nettleseren din. Ingen konto trengs.</p>
+            </div>
         </div>
     )
 }
