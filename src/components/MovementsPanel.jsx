@@ -21,6 +21,10 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
 
     const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
 
+    const monthStart = `${today.slice(0, 7)}-01`
+    const lastDay = new Date(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0).getDate()
+    const monthEnd = `${today.slice(0, 7)}-${String(lastDay).padStart(2, '0')}`
+
     function handleTypeChange(newType) {
         setType(newType)
         setTheme('')
@@ -160,18 +164,22 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                     <input
                         type="date"
                         required
+                        min={monthStart}
+                        max={monthEnd}
                         value={date}
                         onChange={(event) => setDate(event.target.value)}
                     />
 
-                    <label>
-                        <input
-                            type="checkbox"
-                            checked={recurring}
-                            onChange={(event) => setRecurring(event.target.checked)}
-                        />
-                        Gjentas hver måned
-                    </label>
+                    <button
+                        type="button"
+                        className={`pin-button ${recurring ? 'pin-on' : ''}`}
+                        onClick={() => setRecurring(!recurring)}
+                        title="Gjentas hver måned"
+                        aria-label="Gjentas hver måned"
+                        aria-pressed={recurring}
+                    >
+                        <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-pin.png`} alt="" />
+                    </button>
 
                     <input
                         type="text"
