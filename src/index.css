@@ -358,23 +358,25 @@ textarea:focus {
 
 .stall-front {
   position: absolute;
-  left: 18%;
-  top: 73%;
-  width: 64%;
-  height: 21%;
+  left: 17.5%;
+  top: 70.1%;
+  width: 68%;
+  height: 24.5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1cqw;
+  gap: 1.7cqw;
   text-align: center;
-  color: var(--parchment);
-  font-size: 3.2cqw;
-  line-height: 1.2;
+  color: var(--wood-dark);
+  font-size: 4cqw;
+  line-height: 1;
 }
 
 .stall-front p {
   margin: 0;
+  font-size: 4.7cqw;
+  color: var(--ink);
 }
 
 .stall-front progress {
@@ -795,4 +797,31 @@ textarea:focus {
   text-align: center;
   font-size: 4cqw;
   line-height: 1.2;
+}
+
+.balances {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.balance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3cqw;
+}
+
+.balance img {
+  height: 7cqw;
+  width: auto;
+}
+
+.balance-amount {
+  font-size: 3.6cqw;
+}
+
+.balance-name {
+  font-size: 3.2cqw;
+  opacity: 0.85;
 }

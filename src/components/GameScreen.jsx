@@ -89,24 +89,38 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                     </div>
                 </div>
                 <img className="stall-img" src={`${import.meta.env.BASE_URL}ui/center.png`} alt="" />
-            <h1 className="stall-title">Velkommen om bord {rank} {nickname}!</h1>
-            
-            <div className="stall-front">
-                <p>Dobloner: {card.toFixed(2)}</p>
-                <p>Gullbarrer: {cash.toFixed(2)}</p>
-                <p>Edelstener: {gems.toFixed(2)}</p>
-                <p>
-                    {goalText}
-                </p>
-                
-                {monthGoal !== null && (
-                    <div>
-                        <p>Månedens mål: {monthSavings.toFixed(2)} / {monthGoal.toFixed(2)}</p>
-                        <progress value={Math.max(0, monthSavings)} max={monthGoal} />
+                <h1 className="stall-title">Velkommen om bord {rank} {nickname}!</h1>
+
+                <div className="stall-front">
+                    <div className="balances">
+                        <div className="balance">
+                            <img src={`${import.meta.env.BASE_URL}ui/icon-card.png`} alt="" />
+                            <span className="balance-amount">{card.toFixed(2)}</span>
+                            <span className="balance-name">Dobloner</span>
+                        </div>
+                        <div className="balance">
+                            <img src={`${import.meta.env.BASE_URL}ui/icon-cash.png`} alt="" />
+                            <span className="balance-amount">{cash.toFixed(2)}</span>
+                            <span className="balance-name">Gullbarrer</span>
+                        </div>
+                        <div className="balance">
+                            <img src={`${import.meta.env.BASE_URL}ui/icon-gems.png`} alt="" />
+                            <span className="balance-amount">{gems.toFixed(2)}</span>
+                            <span className="balance-name">Edelstener</span>
+                        </div>
                     </div>
-                )}
+                    <p>
+                        {goalText}
+                    </p>
+
+                    {monthGoal !== null && (
+                        <div>
+                            <p>Månedens mål: {monthSavings.toFixed(2)} / {monthGoal.toFixed(2)}</p>
+                            <progress value={Math.max(0, monthSavings)} max={monthGoal} />
+                        </div>
+                    )}
+                </div>
             </div>
-             </div>
         </section>
     )
 }
