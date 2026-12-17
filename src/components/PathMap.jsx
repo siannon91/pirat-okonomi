@@ -29,7 +29,10 @@ function PathMap({ monthId, today, selectedDate, onSelectDay }) {
                             className={getDayClass(dateString)}
                             onClick={() => onSelectDay(dateString)}
                         >
-                            {day}
+                            {dateString === today && (
+                                <img className="day-x" src={`${import.meta.env.BASE_URL}ui/icon-x.png`} alt="" />
+                            )}
+                            <span>{day}</span>
                         </button>
                     )
                 })}
