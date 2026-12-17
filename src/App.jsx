@@ -366,6 +366,14 @@ function App() {
       </div>
 
       <div className="area-map">
+        <div className="avatar-frame">
+          <img
+            className="avatar-photo"
+            src={`${import.meta.env.BASE_URL}avatars/avatar-${String(level).padStart(2, '0')}.png`}
+            alt={`Avatar, nivå ${level}`}
+          />
+          <img className="avatar-rope" src={`${import.meta.env.BASE_URL}ui/rope-frame.png`} alt="" />
+        </div>
         <div className="map-frame">
           <img className="map-img" src={`${import.meta.env.BASE_URL}ui/map.png`} alt="" />
           <div className="map-content">

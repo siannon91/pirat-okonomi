@@ -853,3 +853,33 @@ textarea:focus {
   color: var(--ink);
   font-size: 3.4cqw;
 }
+
+.avatar-frame {
+  position: relative;
+  width: 16vh;
+  aspect-ratio: 390 / 529;
+  margin: 0 auto;
+}
+
+.avatar-photo {
+  position: absolute;
+  left: 13.1%;
+  top: 10%;
+  width: 74.1%;
+  height: 80%;
+  object-fit: cover;
+  object-position: center top;
+  image-rendering: pixelated;
+}
+
+.avatar-rope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.app {
+  row-gap: 0;
+}
