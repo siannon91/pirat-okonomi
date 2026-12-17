@@ -524,7 +524,7 @@ textarea:focus {
   position: relative;
   container-type: inline-size;
   width: min(100%, 47vh);
-  margin: 0 auto;
+  margin: -1.4vh auto 0;
   aspect-ratio: 318 / 242;
 }
 
@@ -833,7 +833,7 @@ textarea:focus {
   position: relative;
   container-type: inline-size;
   width: min(100%, 49vh);
-  margin: 0 auto;
+  margin: -1vh auto 0;
   aspect-ratio: 570 / 446;
 }
 
@@ -861,7 +861,7 @@ textarea:focus {
   position: relative;
   width: 18vh;
   aspect-ratio: 390 / 529;
-  margin: 0 auto;
+  margin: -1.5vh auto 0;
 }
 
 .avatar-photo {
