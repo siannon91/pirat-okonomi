@@ -523,7 +523,7 @@ textarea:focus {
 .log-frame {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 42vh);
+  width: min(100%, 47vh);
   margin: 0 auto;
   aspect-ratio: 318 / 242;
 }
@@ -543,8 +543,9 @@ textarea:focus {
   top: 12%;
   width: 78%;
   height: 73%;
-  overflow: auto;
+  overflow: hidden;
   color: var(--ink);
+  font-size: 4.4cqw;
 }
 
 .intro {
@@ -966,4 +967,43 @@ textarea:focus {
 
 .map-content p:first-of-type {
   margin-top: auto;
+}
+
+.log-content section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.log-content h2 {
+  font-size: 8cqw;
+}
+
+.log-content p {
+  margin: 0 0 1cqw;
+  font-size: 4.5cqw;
+}
+
+.log-content ul {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.log-content li button,
+.log-content li button:hover {
+  width: 100%;
+  padding: 0.6cqw 1cqw;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 6cqw;
+  text-align: left;
+}
+
+.log-content li button:hover {
+  background-color: rgba(90, 58, 30, 0.18);
 }

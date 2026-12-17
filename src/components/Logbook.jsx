@@ -16,8 +16,11 @@ function Logbook({ entries, selectedDate, onSelectEntry }) {
                     {entries.map((entry) => (
                         <li key={entry.id}>
                             <button type="button" onClick={() => onSelectEntry(entry.id)}>
-                                {entry.date.slice(8)}. {getSign(entry.type)}
-                                {entry.amount} {entry.description}
+                                <span>{entry.date.slice(8)}.</span>{' '}
+                                <span className={entry.type === 'expense' ? 'amount-out' : entry.type === 'income' ? 'amount-in' : ''}>
+                                    {getSign(entry.type)}{entry.amount}
+                                </span>{' '}
+                                {entry.description}
                             </button>
                         </li>
                     ))}
