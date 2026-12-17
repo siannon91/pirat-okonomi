@@ -700,3 +700,12 @@ textarea:focus {
 .amount-in {
   color: #1f6b2e;
 }
+.board-list li {
+  cursor: pointer;
+  padding: 1cqw;
+  border-radius: 4px;
+}
+
+.entry-active {
+  background-color: rgba(90, 58, 30, 0.2);
+}

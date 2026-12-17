@@ -14,6 +14,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
     const [theme, setTheme] = useState('')
     const [formError, setFormError] = useState('')
     const [recurring, setRecurring] = useState(false)
+    const [selectedId, setSelectedId] = useState(null)
 
     useEffect(() => {
         setDate(today)
@@ -214,7 +215,11 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                     {movements
                         .filter((movement) => movement.date.slice(0, 7) >= today.slice(0, 7))
                         .map((movement) => (
-                            <li key={movement.id}>
+                            <li
+                                key={movement.id}
+                                className={selectedId === movement.id ? 'entry-active' : ''}
+                                onClick={() => setSelectedId(selectedId === movement.id ? null : movement.id)}
+                            >
                                 <div className="entry-main">
                                     <div className="entry-top">
                                         <span>{movement.date.slice(8, 10)}/{movement.date.slice(5, 7)}</span>
@@ -245,7 +250,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                         </>
                                     )}
 
-                                    {!isMonthClosed(movement.date, months) && (
+                                    {selectedId === movement.id && !isMonthClosed(movement.date, months) && (
                                         <>
                                             <button
                                                 type="button"
