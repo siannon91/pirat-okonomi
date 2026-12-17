@@ -3,6 +3,11 @@
   src: url("./assets/fonts/Pirata.ttf");
 }
 
+@font-face {
+  font-family: "Testo";
+  src: url("./assets/fonts/Testo.ttf");
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -27,7 +32,7 @@ body {
   background-attachment: fixed;
   image-rendering: pixelated;
   color: var(--parchment);
-  font-family: Georgia, serif;
+  font-family: "Testo";
   min-height: 100vh;
 }
 
@@ -439,12 +444,12 @@ textarea:focus {
 .board-form input,
 .board-form select,
 .board-form button {
-  font-size: 3.2cqw;
-  padding: 0.6cqw 1.5cqw;
+  font-size: 5.2cqw;
+  padding: 1cqw 2cqw;
 }
 
 .board-form label {
-  font-size: 3.2cqw;
+  font-size: 4.6cqw;
 }
 
 .board-list {
@@ -456,7 +461,7 @@ textarea:focus {
   overflow-y: auto;
   list-style: none;
   color: var(--ink);
-  font-size: 3.2cqw;
+  font-size: 4.8cqw;
 }
 
 .board-list li {
@@ -598,4 +603,9 @@ textarea:focus {
 
 .app > .area-movements {
   margin-top: -16px;
+}
+
+.board-list button {
+  font-size: 4.2cqw;
+  padding: 0.4cqw 1.6cqw;
 }
