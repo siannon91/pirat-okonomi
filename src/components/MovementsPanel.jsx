@@ -111,24 +111,37 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
             <div className="board">
                 <img className="board-img" src={`${import.meta.env.BASE_URL}ui/board.png`} alt="" />
                 <form className="board-form" onSubmit={handleSubmit}>
+
                     <select value={type} onChange={(event) => handleTypeChange(event.target.value)}>
                         <option value="expense">Utgift</option>
                         <option value="income">Inntekt</option>
                         <option value="transfer">Overføring</option>
                     </select>
+
                     {type === 'transfer' ? (
                         <select value={direction} onChange={(event) => setDirection(event.target.value)}>
-                            <option value="card>cash">Kort → Kontanter</option>
-                            <option value="cash>card">Kontanter → Kort</option>
-                            <option value="card>gems">Kort → Edelstener</option>
-                            <option value="gems>card">Edelstener → Kort</option>
+                            <option value="card>cash">Dobloner → Gullbarrer</option>
+                            <option value="cash>card">Gullbarrer → Dobloner</option>
+                            <option value="card>gems">Dobloner → Edelstener</option>
+                            <option value="gems>card">Edelstener → Dobloner</option>
                         </select>
                     ) : (
                         <select value={account} onChange={(event) => setAccount(event.target.value)}>
-                            <option value="card">Kort (dobloner)</option>
-                            <option value="cash">Kontanter (gullbarrer)</option>
+                            <option value="card">Dobloner (Kort)</option>
+                            <option value="cash">Gullbarrer (Kontanter)</option>
                         </select>
                     )}
+
+                    <input
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="Beløp"
+                        value={amount}
+                        onChange={(event) => setAmount(event.target.value)}
+                    />
+
                     {type !== 'transfer' && (
                         <select value={theme} onChange={(event) => setTheme(event.target.value)}>
                             <option value="">Tema (valgfritt)</option>
@@ -141,27 +154,16 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                 ))}
                         </select>
                     )}
+
+                    {type === 'transfer' && <div />}
+
                     <input
                         type="date"
                         required
                         value={date}
                         onChange={(event) => setDate(event.target.value)}
                     />
-                    <input
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        required
-                        placeholder="Beløp"
-                        value={amount}
-                        onChange={(event) => setAmount(event.target.value)}
-                    />
-                    <input
-                        type="text"
-                        placeholder="Beskrivelse"
-                        value={description}
-                        onChange={(event) => setDescription(event.target.value)}
-                    />
+
                     <label>
                         <input
                             type="checkbox"
@@ -170,14 +172,27 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                         />
                         Gjentas hver måned
                     </label>
-                    <button type="submit">
-                        {editingId === null ? 'Legg til' : 'Lagre endringer'}
-                    </button>
-                    {editingId !== null && (
-                        <button type="button" onClick={resetForm}>
-                            Avbryt
+
+                    <input
+                        type="text"
+                        placeholder="Beskrivelse"
+                        value={description}
+                        onChange={(event) => setDescription(event.target.value)}
+                    />
+
+
+                    <div className="form-buttons">
+                        <button type="submit">
+                            {editingId === null ? 'Legg til' : 'Lagre'}
                         </button>
-                    )}
+                        {editingId !== null && (
+                            <button type="button" onClick={resetForm}>
+                                Avbryt
+                            </button>
+                        )}
+                    </div>
+
+
                     {formError && <p role="alert">{formError}</p>}
                 </form>
 

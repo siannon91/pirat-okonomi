@@ -348,8 +348,8 @@ textarea:focus {
 
 .app>.area-game,
 .app>.area-movements,
-.app > .area-map,
-.app > .area-logbook {
+.app>.area-map,
+.app>.area-logbook {
   background: none;
   border: none;
   box-shadow: none;
@@ -435,16 +435,20 @@ textarea:focus {
   width: 76%;
   height: 38%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: 1cqw;
   overflow-y: auto;
 }
 
 .board-form input,
-.board-form select,
+.board-form select {
+  font-size: 5.4cqw;
+  padding: 1cqw 2cqw;
+}
+
 .board-form button {
-  font-size: 5.2cqw;
+  font-size: 6cqw;
   padding: 1cqw 2cqw;
 }
 
@@ -583,9 +587,9 @@ textarea:focus {
   font-size: 3cqw;
 }
 
-.board-form > select:nth-of-type(3),
 .board-form input[type="text"],
-.board-form p {
+.board-form p,
+.board-form .form-buttons {
   grid-column: 1 / -1;
 }
 
@@ -601,7 +605,7 @@ textarea:focus {
   gap: 1cqw;
 }
 
-.app > .area-movements {
+.app>.area-movements {
   margin-top: -16px;
 }
 
@@ -626,4 +630,13 @@ textarea:focus {
 
 .board-list button:hover .icon {
   transform: scale(1.2);
+}
+
+.form-buttons {
+  display: flex;
+  gap: 2cqw;
+}
+
+.form-buttons button {
+  flex: 1;
 }
