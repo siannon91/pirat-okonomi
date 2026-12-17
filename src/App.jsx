@@ -364,16 +364,11 @@ function App() {
           rank={rank.name}
         />
       </div>
+
       <div className="area-map">
-        <div className="wheel-map">
-          <div className="wheel-avatar">
-            <img
-              src={`${import.meta.env.BASE_URL}avatars/avatar-${String(level).padStart(2, '0')}.png`}
-              alt={`Avatar, nivå ${level}`}
-            />
-          </div>
-          <img className="wheel-img" src={`${import.meta.env.BASE_URL}ui/wheel-map.png`} alt="" />
-          <div className="wheel-content">
+        <div className="map-frame">
+          <img className="map-img" src={`${import.meta.env.BASE_URL}ui/map.png`} alt="" />
+          <div className="map-content">
             <PathMap
               monthId={today.slice(0, 7)}
               today={today}
@@ -383,6 +378,7 @@ function App() {
           </div>
         </div>
       </div>
+
       <div className="area-logbook">
         <div className="log-frame">
           <img className="log-img" src={`${import.meta.env.BASE_URL}ui/log.png`} alt="" />
