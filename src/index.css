@@ -609,3 +609,21 @@ textarea:focus {
   font-size: 4.2cqw;
   padding: 0.4cqw 1.6cqw;
 }
+
+.icon {
+  width: 7cqw;
+  height: 7cqw;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+
+.board-list button,
+.board-list button:hover {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.board-list button:hover .icon {
+  transform: scale(1.2);
+}

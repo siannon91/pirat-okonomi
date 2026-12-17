@@ -195,7 +195,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                 {movement.recurring && (
                                     <>
                                         <span role="img" aria-label="Gjentas hver måned" title="Gjentas hver måned">
-                                            📌
+                                            <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-pin.png`} alt="pin" />
                                         </span>{' '}
                                     </>
                                 )}
@@ -208,7 +208,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                             title="Rediger"
                                             aria-label="Rediger"
                                         >
-                                            ✎
+                                            <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-quill.png`} alt="fjær" />
                                         </button>{' '}
                                         <button
                                             type="button"
@@ -216,7 +216,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                             title="Slett"
                                             aria-label="Slett"
                                         >
-                                            ✘
+                                            <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-x.png`} alt="X" />
                                         </button>
                                     </>
                                 )}
