@@ -381,7 +381,7 @@ textarea:focus {
   container-type: inline-size;
   width: min(100%, 42vh);
   margin: 0 auto;
-  aspect-ratio: 326 / 238;
+  aspect-ratio: 326 / 188;
 }
 
 .sign-img {
@@ -395,9 +395,9 @@ textarea:focus {
 .sign-title {
   position: absolute;
   left: 6%;
-  top: 55%;
+  top: 45%;
   width: 88%;
-  height: 40%;
+  height: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -410,7 +410,7 @@ textarea:focus {
 .board {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 42vh);
+  width: min(100%, 49vh);
   margin: 0 auto;
   aspect-ratio: 335 / 492;
 }
@@ -429,8 +429,9 @@ textarea:focus {
   top: 4%;
   width: 76%;
   height: 38%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
   gap: 1cqw;
   overflow-y: auto;
 }
@@ -575,4 +576,26 @@ textarea:focus {
 
 .intro-content h2 {
   font-size: 3cqw;
+}
+
+.board-form > select:nth-of-type(3),
+.board-form input[type="text"],
+.board-form p {
+  grid-column: 1 / -1;
+}
+
+.board-form select,
+.board-form input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+}
+
+.board-form label {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.app > .area-movements {
+  margin-top: -16px;
 }
