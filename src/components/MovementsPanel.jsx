@@ -239,7 +239,9 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                             </>
                                         )}
                                     </div>
-                                    <div className="entry-description">{movement.description}</div>
+                                    <div className={`entry-description ${movement.theme ? 'has-theme' : ''}`}>
+                                        {movement.description}
+                                    </div>
                                 </div>
                                 <div className="entry-icons">
                                     {movement.recurring && (

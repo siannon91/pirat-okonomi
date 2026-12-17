@@ -709,3 +709,7 @@ textarea:focus {
 .entry-active {
   background-color: rgba(90, 58, 30, 0.2);
 }
+
+.has-theme {
+  color: #6a2c7a;
+}
