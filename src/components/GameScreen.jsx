@@ -85,7 +85,7 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                                 onError={() => setShipMissing(true)}
                             />
                         )}
-                        {currentMovement && <p>{getSceneText(currentMovement)}</p>}
+                        {currentMovement && <p className="scene-text">{getSceneText(currentMovement)}</p>}
                     </div>
                 </div>
                 <img className="stall-img" src={`${import.meta.env.BASE_URL}ui/center.png`} alt="" />

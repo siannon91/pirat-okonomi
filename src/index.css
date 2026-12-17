@@ -782,3 +782,17 @@ textarea:focus {
     box-shadow: inset 0 0 30px 14px rgba(var(--aura-color), 0.9);
   }
 }
+
+.stall-window .scene-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 1.2cqw 2cqw;
+  background-color: rgba(43, 26, 13, 0.82);
+  color: var(--parchment);
+  text-align: center;
+  font-size: 4cqw;
+  line-height: 1.2;
+}
