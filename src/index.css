@@ -713,3 +713,41 @@ textarea:focus {
 .has-theme {
   color: #6a2c7a;
 }
+
+.theme-bubble {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: 10;
+  padding: 8px;
+  background-color: var(--parchment);
+  color: var(--ink);
+  border: 3px solid var(--wood);
+  border-radius: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.theme-bubble img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border: 2px solid var(--wood-dark);
+  image-rendering: pixelated;
+}
+
+.theme-bubble span {
+  display: block;
+  margin-top: 4px;
+}
+
+.theme-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid var(--wood);
+}

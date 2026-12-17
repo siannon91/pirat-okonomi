@@ -15,6 +15,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
     const [formError, setFormError] = useState('')
     const [recurring, setRecurring] = useState(false)
     const [selectedId, setSelectedId] = useState(null)
+    const [bubble, setBubble] = useState(null)
 
     useEffect(() => {
         setDate(today)
@@ -211,7 +212,10 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                     {formError && <p role="alert">{formError}</p>}
                 </form>
 
-                <ul className="board-list">
+                <ul
+                    className="board-list"
+                    onScroll={() => setBubble(null)}
+                >
                     {movements
                         .filter((movement) => movement.date.slice(0, 7) >= today.slice(0, 7))
                         .map((movement) => (
@@ -219,6 +223,13 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                 key={movement.id}
                                 className={selectedId === movement.id ? 'entry-active' : ''}
                                 onClick={() => setSelectedId(selectedId === movement.id ? null : movement.id)}
+                                onMouseEnter={(event) => {
+                                    if (movement.theme) {
+                                        const rect = event.currentTarget.getBoundingClientRect()
+                                        setBubble({ theme: movement.theme, x: rect.left + rect.width / 2, y: rect.top - 8 })
+                                    }
+                                }}
+                                onMouseLeave={() => setBubble(null)}
                             >
                                 <div className="entry-main">
                                     <div className="entry-top">
@@ -277,6 +288,12 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                         ))}
                 </ul>
             </div>
+            {bubble && (
+                <div className="theme-bubble" style={{ left: bubble.x, top: bubble.y }}>
+                    <img src={`${import.meta.env.BASE_URL}themes/${bubble.theme}.jpg`} alt="" />
+                    <span>{getThemeLabel(bubble.theme)}</span>
+                </div>
+            )}
         </aside>
     )
 }
