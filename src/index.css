@@ -658,3 +658,45 @@ textarea:focus {
 .pin-button.pin-on .icon {
   filter: none;
 }
+
+.board-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-top {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+
+.entry-description {
+  overflow-wrap: anywhere;
+}
+
+.entry-icons {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  flex-shrink: 0;
+}
+
+.account-icon {
+  height: 6.5cqw;
+  width: auto;
+}
+
+.amount-out {
+  color: #8a1c1c;
+}
+
+.amount-in {
+  color: #1f6b2e;
+}

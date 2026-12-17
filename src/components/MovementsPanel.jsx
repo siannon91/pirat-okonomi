@@ -21,6 +21,12 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
 
     const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
 
+    const accountIcons = { card: 'icon-card.png', cash: 'icon-cash.png', gems: 'icon-gems.png' }
+
+    function accountIcon(id) {
+        return `${import.meta.env.BASE_URL}ui/${accountIcons[id]}`
+    }
+
     const monthStart = `${today.slice(0, 7)}-01`
     const lastDay = new Date(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0).getDate()
     const monthEnd = `${today.slice(0, 7)}-${String(lastDay).padStart(2, '0')}`
@@ -183,7 +189,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
 
                     <input
                         type="text"
-                        placeholder="Beskrivelse"
+                        placeholder="Beskrivelse (valgfritt)"
                         value={description}
                         onChange={(event) => setDescription(event.target.value)}
                     />
@@ -209,40 +215,57 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                         .filter((movement) => movement.date.slice(0, 7) >= today.slice(0, 7))
                         .map((movement) => (
                             <li key={movement.id}>
-                                {movement.date}{' '}
-                                {movement.type === 'transfer'
-                                    ? `${accountNames[movement.account]} → ${accountNames[getTransferTarget(movement)]} ${movement.amount}`
-                                    : `${movement.type === 'expense' ? '-' : '+'}${movement.amount} ${accountNames[movement.account]}`}{' '}
-                                {getThemeLabel(movement.theme)}{' '}
-                                {movement.description}{' '}
-                                {movement.recurring && (
-                                    <>
-                                        <span role="img" aria-label="Gjentas hver måned" title="Gjentas hver måned">
-                                            <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-pin.png`} alt="pin" />
-                                        </span>{' '}
-                                    </>
-                                )}
+                                <div className="entry-main">
+                                    <div className="entry-top">
+                                        <span>{movement.date.slice(8, 10)}/{movement.date.slice(5, 7)}</span>
+                                        {movement.type === 'transfer' ? (
+                                            <>
+                                                <img className="account-icon" src={accountIcon(movement.account)} alt={accountNames[movement.account]} />
+                                                <span>→</span>
+                                                <img className="account-icon" src={accountIcon(getTransferTarget(movement))} alt={accountNames[getTransferTarget(movement)]} />
+                                                <span>{movement.amount}</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span className={movement.type === 'expense' ? 'amount-out' : 'amount-in'}>
+                                                    {movement.type === 'expense' ? '-' : '+'}{movement.amount}
+                                                </span>
+                                                <img className="account-icon" src={accountIcon(movement.account)} alt={accountNames[movement.account]} />
+                                            </>
+                                        )}
+                                    </div>
+                                    <div className="entry-description">{movement.description}</div>
+                                </div>
+                                <div className="entry-icons">
+                                    {movement.recurring && (
+                                        <>
+                                            <span role="img" aria-label="Gjentas hver måned" title="Gjentas hver måned">
+                                                <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-pin.png`} alt="pin" />
+                                            </span>{' '}
+                                        </>
+                                    )}
 
-                                {!isMonthClosed(movement.date, months) && (
-                                    <>
-                                        <button
-                                            type="button"
-                                            onClick={() => handleStartEdit(movement)}
-                                            title="Rediger"
-                                            aria-label="Rediger"
-                                        >
-                                            <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-quill.png`} alt="fjær" />
-                                        </button>{' '}
-                                        <button
-                                            type="button"
-                                            onClick={() => onDelete(movement.id)}
-                                            title="Slett"
-                                            aria-label="Slett"
-                                        >
-                                            <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-x.png`} alt="X" />
-                                        </button>
-                                    </>
-                                )}
+                                    {!isMonthClosed(movement.date, months) && (
+                                        <>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleStartEdit(movement)}
+                                                title="Rediger"
+                                                aria-label="Rediger"
+                                            >
+                                                <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-quill.png`} alt="fjær" />
+                                            </button>{' '}
+                                            <button
+                                                type="button"
+                                                onClick={() => onDelete(movement.id)}
+                                                title="Slett"
+                                                aria-label="Slett"
+                                            >
+                                                <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-x.png`} alt="X" />
+                                            </button>
+                                        </>
+                                    )}
+                                </div>
                             </li>
                         ))}
                 </ul>
