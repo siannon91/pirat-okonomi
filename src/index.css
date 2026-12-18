@@ -973,3 +973,27 @@ textarea:focus {
     scrollbar-color: var(--wood) var(--parchment-dark);
   }
 }
+
+progress {
+  appearance: none;
+  height: 14px;
+  background-color: var(--wood-dark);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background-color: var(--wood);
+}
+
+progress::-webkit-progress-value {
+  background-color: var(--gold);
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px);
+}
+
+progress::-moz-progress-bar {
+  background-color: var(--gold);
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px);
+}
+
