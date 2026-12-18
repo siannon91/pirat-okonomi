@@ -49,6 +49,7 @@ h2 {
     "movements game logbook";
   gap: 16px;
   padding: 16px;
+  min-width: 185vh;
 }
 
 .area-movements {
