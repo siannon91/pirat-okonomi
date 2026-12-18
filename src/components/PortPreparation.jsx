@@ -1,10 +1,12 @@
 import { useState } from 'react'
 
-function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, canEditGoal = false, bigGoal = 0, savedSoFar = 0, onConfirm }) {
+function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, canSetFree = false, canEditGoal = false, bigGoal = 0, savedSoFar = 0, onConfirm }) {
     const [goal, setGoal] = useState('')
     const [items, setItems] = useState(recurringItems)
     const [jolly, setJolly] = useState('')
     const [jollyError, setJollyError] = useState('')
+    const [free, setFree] = useState('')
+    const [freeError, setFreeError] = useState('')
     const [newBigGoal, setNewBigGoal] = useState(String(bigGoal))
     const [goalError, setGoalError] = useState('')
 
@@ -20,6 +22,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
         event.preventDefault()
         setGoalError('')
         setJollyError('')
+        setFreeError('')
 
         if (canEditGoal && Number(newBigGoal) <= savedSoFar) {
             setGoalError('Målet må være høyere enn det du har spart til nå.')
@@ -29,6 +32,10 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
             setJollyError('Beløpet må være større enn 0.')
             return
         }
+        if (free !== '' && Number(free) <= 0) {
+            setFreeError('Beløpet må være større enn 0.')
+            return
+        }
         if (jolly !== '' && !window.confirm(`Vil du sette seil for å erobre Jolly Roger-skatten og få ${jolly} til?`)) {
             return
         }
@@ -36,12 +43,13 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
             Number(goal),
             items,
             jolly === '' ? null : Math.round((savedSoFar + Number(jolly)) * 100) / 100,
-            canEditGoal ? Number(newBigGoal) : null
+            canEditGoal ? Number(newBigGoal) : null,
+            free === '' ? null : Math.round((savedSoFar + Number(free)) * 100) / 100
         )
     }
 
     return (
-        <form  className="screen" onSubmit={handleSubmit}>
+        <form className="screen" onSubmit={handleSubmit}>
             <h1>Forberedelse i havnen</h1>
             <p>Ny måned: {monthId}</p>
 
@@ -89,6 +97,20 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
                         />
                     </label>
                     {jollyError && <p>{jollyError}</p>}
+                </div>
+            )}
+
+            {canSetFree && (
+                <div>
+                    <label>
+                        <p>Du er en legende! I skattekisten din ligger det {savedSoFar}. Vil du starte en ny skattejakt? Skriv hvor mye mer du vil spare. (valgfritt)</p>
+                        <input
+                            type="number"
+                            value={free}
+                            onChange={(e) => setFree(e.target.value)}
+                        />
+                    </label>
+                    {freeError && <p>{freeError}</p>}
                 </div>
             )}
 
