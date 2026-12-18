@@ -1022,3 +1022,22 @@ progress::-moz-progress-bar {
   font-size: 1.8rem;
   margin-bottom: 12px;
 }
+
+.board .forecast-button,
+.board .forecast-button:hover {
+  position: absolute;
+  right: 12%;
+  bottom: 3%;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.forecast-button .icon {
+  width: 9cqw;
+  height: 9cqw;
+}
+
+.forecast-button:hover .icon {
+  transform: scale(1.2);
+}

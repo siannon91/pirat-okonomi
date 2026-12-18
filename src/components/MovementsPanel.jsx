@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { themes, getThemeLabel } from '../data/themes'
 import { getTransferTarget } from '../utils/balances'
 import { getOverdrawError, isMonthClosed } from '../utils/validation'
+import Dialog from './Dialog'
+import { calculateBalance } from '../utils/balances'
 
 function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalances, months }) {
     const [type, setType] = useState('expense')
@@ -16,6 +18,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
     const [recurring, setRecurring] = useState(false)
     const [selectedId, setSelectedId] = useState(null)
     const [bubble, setBubble] = useState(null)
+    const [forecastOpen, setForecastOpen] = useState(false)
 
     useEffect(() => {
         setDate(today)
@@ -32,6 +35,11 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
     const monthStart = `${today.slice(0, 7)}-01`
     const lastDay = new Date(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0).getDate()
     const monthEnd = `${today.slice(0, 7)}-${String(lastDay).padStart(2, '0')}`
+    const forecast = {
+        card: calculateBalance(startBalances.card, movements, 'card', monthEnd),
+        cash: calculateBalance(startBalances.cash, movements, 'cash', monthEnd),
+        gems: calculateBalance(startBalances.gems, movements, 'gems', monthEnd),
+    }
 
     function handleTypeChange(newType) {
         setType(newType)
@@ -287,6 +295,14 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                             </li>
                         ))}
                 </ul>
+                <button
+                    type="button"
+                    className="forecast-button"
+                    title="Prognose for månedens slutt"
+                    onClick={() => setForecastOpen(true)}
+                >
+                    <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-spyglass.png`} alt="Prognose" />
+                </button>
             </div>
             {bubble && (
                 <div className="theme-bubble" style={{ left: bubble.x, top: bubble.y }}>
