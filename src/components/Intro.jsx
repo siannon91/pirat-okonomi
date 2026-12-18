@@ -16,7 +16,7 @@ function Intro({ onStart, onDemo }) {
                 <p>Start reisen og bli en legendarisk pirat!</p>
 
                 <button onClick={onStart}>Start reisen</button>
-                <button onClick={onDemo}>Last inn demo</button>
+                <button className="demo-button" onClick={onDemo}>Last inn demo</button>
                 <p>Prøv en ferdig reise med eksempeldata.</p>
                 <p>Dataene dine lagres kun i nettleseren din. Ingen konto trengs.</p>
             </div>

@@ -734,7 +734,7 @@ textarea:focus {
 .balance-name {
   font-size: 3.2cqw;
   opacity: 0.85;
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .map-frame {
@@ -1068,4 +1068,29 @@ progress::-moz-progress-bar {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.intro-content .demo-button {
+  font-family: "Testo";
+  font-size: 2cqw;
+  padding: 0.4cqw 1.6cqw;
+  background-color: var(--wood-dark);
+  border: 2px solid var(--wood);
+  border-radius: 4px;
+  color: var(--parchment);
+  margin-top: 3cqw;
+}
+
+.intro-content .demo-button:hover {
+  background-color: var(--wood-dark);
+  border-color: var(--gold);
+}
+
+.intro-content .demo-button+p {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.intro-content .demo-button:hover+p {
+  opacity: 1;
 }
