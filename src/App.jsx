@@ -160,12 +160,6 @@ function App() {
     setSelectedDate(null)
   }
 
-  function handleResetDate() {
-    localStorage.removeItem('pirat-okonomi-sim-date')
-    setSimulatedDate(null)
-    setSelectedDate(null)
-  }
-
   function handleNextMonth() {
     const newDate = getFirstDayOfNextMonth(today)
     localStorage.setItem('pirat-okonomi-sim-date', newDate)
@@ -288,7 +282,7 @@ function App() {
           today={today}
           onAdvanceDay={handleAdvanceDay}
           onNextMonth={handleNextMonth}
-          onReset={handleResetDate}
+          onReset={handleLoadDemo}
           onClearAll={handleClearAll}
           isDemo={isDemo}
         />
@@ -325,7 +319,7 @@ function App() {
           today={today}
           onAdvanceDay={handleAdvanceDay}
           onNextMonth={handleNextMonth}
-          onReset={handleResetDate}
+          onReset={handleLoadDemo}
           onClearAll={handleClearAll}
           isDemo={isDemo}
         />
@@ -403,7 +397,7 @@ function App() {
         today={today}
         onAdvanceDay={handleAdvanceDay}
         onNextMonth={handleNextMonth}
-        onReset={handleResetDate}
+        onReset={handleLoadDemo}
         onClearAll={handleClearAll}
         isDemo={isDemo}
       />

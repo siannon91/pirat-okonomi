@@ -328,7 +328,7 @@ textarea:focus {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1.7cqw;
+  gap: 1cqw;
   text-align: center;
   color: var(--wood-dark);
   font-size: 4cqw;
@@ -337,7 +337,7 @@ textarea:focus {
 
 .stall-front p {
   margin: 0;
-  font-size: 4.7cqw;
+  font-size: 4.5cqw;
   color: var(--ink);
 }
 
@@ -733,11 +733,13 @@ textarea:focus {
 
 .balance-amount {
   font-size: 3.6cqw;
+  font-weight: bold;
 }
 
 .balance-name {
   font-size: 3.2cqw;
   opacity: 0.85;
+    font-weight: bold;
 }
 
 .map-frame {
