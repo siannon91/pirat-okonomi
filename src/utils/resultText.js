@@ -1,5 +1,5 @@
 export function getResultMessage(info) {
-    const { reached, promoted, level, rankName, addition, bottinoRemaining, jollyGoal, jollyRemaining } = info
+    const { reached, promoted, level, rankName, addition, bottinoRemaining, jollyGoal, jollyRemaining, freeReached } = info
 
     if (!reached) {
         return {
@@ -68,6 +68,13 @@ export function getResultMessage(info) {
         return {
             title: 'Målet er nådd!',
             lines: ['Du er konge over de sju hav, og det store byttet er i havn. Neste måned kan du sikte høyere.'],
+        }
+    }
+
+    if (freeReached) {
+        return {
+            title: 'Ny skattejakt er nådd!',
+            lines: [],
         }
     }
 

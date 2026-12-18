@@ -6,7 +6,7 @@ function MonthResult({ info, onContinue }) {
     return (
         <div className="screen">
             <h2>Månedens resultat</h2>
-            <h3>Målet er nådd!</h3>
+            <h3>{message.title}</h3>
             {message.lines.map((line) => (
                 <p key={line}>{line}</p>
             ))}

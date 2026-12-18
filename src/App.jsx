@@ -138,6 +138,7 @@ function App() {
   const previousMonths = monthToShow ? months.filter((month) => month.id !== monthToShow.id) : []
   const levelBefore = getLevel(previousMonths, profile.goal, profile.jollyGoal)
   const totalAtResult = monthToShow ? (monthToShow.totalSavings || 0) : 0
+  const totalBefore = previousMonths.length > 0 ? (previousMonths[previousMonths.length - 1].totalSavings || 0) : 0
   const resultInfo = {
     reached: monthToShow ? monthToShow.reached : false,
     promoted: level > levelBefore,
@@ -147,6 +148,7 @@ function App() {
     bottinoRemaining: Math.max(profile.goal - totalAtResult, 0),
     jollyGoal: profile.jollyGoal,
     jollyRemaining: profile.jollyGoal ? Math.max(profile.jollyGoal - totalAtResult, 0) : 0,
+    freeReached: Boolean(profile.freeGoal) && totalAtResult >= profile.freeGoal && totalBefore < profile.freeGoal,
   }
   const savedSoFar = lastMonth ? (lastMonth.totalSavings || 0) : 0
   const canSetJolly = savedSoFar >= profile.goal && !profile.jollyGoal
