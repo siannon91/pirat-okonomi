@@ -2,13 +2,11 @@ export function getResultMessage(info) {
     const { reached, promoted, level, rankName, addition, bottinoRemaining, jollyGoal, jollyRemaining, freeReached } = info
 
     if (!reached) {
-        return {
-            title: 'Stormen var for hard denne gangen',
-            lines: [
-                'Skattekisten ble ikke helt full, men en god pirat gir aldri opp. Sett kursen på nytt og prøv igjen neste måned.',
-                `Du beholder graden din: ${rankName}.`,
-            ],
+        const lines = ['Skattekisten ble ikke helt full, men en god pirat gir aldri opp. Sett kursen på nytt og prøv igjen neste måned.']
+        if (level !== 14) {
+            lines.push(`Du beholder graden din: ${rankName}.`)
         }
+        return { title: 'Stormen var for hard denne gangen', lines: lines }
     }
 
     if (promoted && level === 14) {
