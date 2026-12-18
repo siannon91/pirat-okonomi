@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils/scene'
 
 
-function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, level, nickname, rank, totalSavings, sceneMovement, sceneQueue }) {
+function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, freeGoal, level, nickname, rank, totalSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
     const [isShowing, setIsShowing] = useState(false)
     const [frame, setFrame] = useState('a')
@@ -52,7 +52,13 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
 
     let goalText
     if (level === 14) {
-        goalText = 'Du er en legende! Alle skattene er funnet.'
+        if (!freeGoal) {
+            goalText = 'Du er en legende! Alle skattene er funnet.'
+        } else if (totalSavings >= freeGoal) {
+            goalText = 'Ny skattejakt er nådd (bekreftes ved månedens slutt)'
+        } else {
+            goalText = `Igjen til ny skattejakt: ${(freeGoal - totalSavings).toFixed(2)}`
+        }
     } else if (jollyGoal) {
         goalText = totalSavings >= jollyGoal
             ? 'Jolly Roger-skatten er nådd (bekreftes ved månedens slutt)'

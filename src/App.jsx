@@ -151,6 +151,7 @@ function App() {
   const savedSoFar = lastMonth ? (lastMonth.totalSavings || 0) : 0
   const canSetJolly = savedSoFar >= profile.goal && !profile.jollyGoal
   const canEditGoal = savedSoFar < profile.goal
+  const canSetFree = level === 14 && (!profile.freeGoal || savedSoFar >= profile.freeGoal)
   const isDemo = localStorage.getItem('pirat-okonomi-demo') === 'true'
 
   function handleAdvanceDay() {
@@ -175,7 +176,7 @@ function App() {
     setScene({ id: id })
   }
 
-  function handleStartMonth(goal, items, jollyGoal, newGoal) {
+  function handleStartMonth(goal, items, jollyGoal, newGoal, freeGoal) {
     const monthId = today.slice(0, 7)
     const newMonth = { id: monthId, goal: goal, status: 'open' }
     const newMonths = [...months, newMonth]
@@ -201,6 +202,12 @@ function App() {
 
     if (newGoal && newGoal !== profile.goal) {
       const newProfile = { ...profile, goal: newGoal }
+      setProfile(newProfile)
+      localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
+    }
+
+    if (freeGoal) {
+      const newProfile = { ...profile, freeGoal: freeGoal }
       setProfile(newProfile)
       localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
     }
@@ -311,6 +318,7 @@ function App() {
           recurringItems={recurringItems}
           onConfirm={handleStartMonth}
           canSetJolly={canSetJolly}
+          canSetFree={canSetFree}
           savedSoFar={savedSoFar}
           canEditGoal={canEditGoal}
           bigGoal={profile.goal}
@@ -353,6 +361,7 @@ function App() {
           sceneMovement={sceneMovement}
           sceneQueue={sceneQueue}
           jollyGoal={profile.jollyGoal}
+          freeGoal={profile.freeGoal}
           level={level}
           nickname={profile.nickname}
           rank={rank.name}
