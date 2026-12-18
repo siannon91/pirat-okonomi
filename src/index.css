@@ -1041,3 +1041,23 @@ progress::-moz-progress-bar {
 .forecast-button:hover .icon {
   transform: scale(1.2);
 }
+
+.forecast-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 1.2rem;
+}
+
+.forecast-icon {
+  height: 32px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+.dialog-note {
+  margin: 12px 0;
+  font-size: 0.8rem;
+}

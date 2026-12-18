@@ -310,6 +310,19 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                     <span>{getThemeLabel(bubble.theme)}</span>
                 </div>
             )}
+            {forecastOpen && (
+                <Dialog title="Prognose for månedens slutt" onClose={() => setForecastOpen(false)}>
+                    {[['card', 'Dobloner'], ['cash', 'Gullbarrer'], ['gems', 'Edelstener']].map(([id, name]) => (
+                        <p className="forecast-row" key={id}>
+                            <img className="forecast-icon" src={`${import.meta.env.BASE_URL}ui/${accountIcons[id]}`} alt="" />
+                            <span>{forecast[id].toFixed(2)}</span>
+                            <span>{name}</span>
+                        </p>
+                    ))}
+                    <p className="dialog-note">Dette er et estimat basert på bevegelsene du har lagt inn.</p>
+                    <button type="button" onClick={() => setForecastOpen(false)}>Lukk</button>
+                </Dialog>
+            )}
         </aside>
     )
 }
