@@ -1,6 +1,6 @@
 function DemoControls({ today, onAdvanceDay, onNextMonth, onReset, onClearAll, isDemo }) {
     return (
-        <footer>
+        <footer className="demo-bar">
             <small>Demo: {today}</small>
 
             {isDemo && (
