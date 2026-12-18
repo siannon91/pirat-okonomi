@@ -947,3 +947,29 @@ textarea:focus {
   background-color: var(--wood);
   border-color: var(--gold);
 }
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(90, 58, 30, 0.2);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--wood);
+  border: 2px solid var(--wood-dark);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-color: var(--gold);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--wood) var(--parchment-dark);
+  }
+}
