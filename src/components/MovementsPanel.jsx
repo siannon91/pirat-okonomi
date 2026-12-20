@@ -115,6 +115,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
             setAmount('')
             setDescription('')
             setRecurring(false)
+            setTheme('')
         } else {
             onEdit(movement)
             resetForm()
