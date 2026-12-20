@@ -77,6 +77,8 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                         {showTheme ? (
                             <img
                                 className="ship-image theme-image"
+                                key={currentMovement.id}
+                                style={{ animationDuration: `${SCENE_TIME}ms` }}
                                 src={`${import.meta.env.BASE_URL}themes/${themeId}.jpg`}
                                 alt={`Scene: ${themeId}`}
                                 onError={() => setMissingTheme(themeId)}

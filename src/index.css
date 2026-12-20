@@ -670,6 +670,7 @@ textarea:focus {
   border-radius: 0;
   outline: none;
   animation: none;
+  overflow: hidden;
 }
 
 .stall-window .ship-frame.aura-red::after,
@@ -1093,4 +1094,20 @@ progress::-moz-progress-bar {
 
 .intro-content .demo-button:hover+p {
   opacity: 1;
+}
+
+.theme-image {
+  animation-name: theme-zoom;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes theme-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
 }
