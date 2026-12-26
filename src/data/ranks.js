@@ -1,6 +1,6 @@
 export const ranks = [
     { name: 'Landkrabbe', addition: 'Enkel seilbåt' },
-    { name: 'Dekksgutt', addition: 'Piratflagg' },
+    { name: 'Dekksgutt', femaleName: 'Dekksjente', addition: 'Piratflagg' },
     { name: 'Fullmatros', addition: 'Fokk' },
     { name: 'Utkikk', addition: 'Utkikkstønne og nye seil' },
     { name: 'Rormann', addition: 'Ratt' },
@@ -12,6 +12,6 @@ export const ranks = [
     { name: 'Kommodor', addition: 'Gallionsfigur' },
     { name: 'Storkaper', addition: 'Flere kanoner' },
     { name: 'Havets admiral', addition: 'Stort piratflagg og vinrøde seil' },
-    { name: 'Konge over de sju hav', addition: 'Svart storseil med dødningehode' },
+    { name: 'Konge over de sju hav', femaleName: 'Dronning over de sju hav', addition: 'Svart storseil med dødningehode' },
     { name: 'Legendarisk pirat', addition: 'Episk storm' },
 ]

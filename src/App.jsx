@@ -137,7 +137,7 @@ function App() {
   const campaignStart = months.length > 0 ? months[0].id : today.slice(0, 7)
   const totalSavings = calculateTotalSavings(movements, campaignStart, today)
   const level = getLevel(months, profile.goal, profile.jollyGoal)
-  const rank = getRank(level)
+  const rank = getRank(level, profile.gender)
   const previousMonths = monthToShow ? months.filter((month) => month.id !== monthToShow.id) : []
   const levelBefore = getLevel(previousMonths, profile.goal, profile.jollyGoal)
   const totalAtResult = monthToShow ? (monthToShow.totalSavings || 0) : 0

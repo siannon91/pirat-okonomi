@@ -15,6 +15,10 @@ export function getLevel(months, goal, jollyGoal) {
     return level
 }
 
-export function getRank(level) {
-    return ranks[level]
+export function getRank(level, gender) {
+    const rank = ranks[level]
+    if (gender === 'female' && rank.femaleName) {
+        return { ...rank, name: rank.femaleName }
+    }
+    return rank
 }
