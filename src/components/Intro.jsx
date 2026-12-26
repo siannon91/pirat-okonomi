@@ -2,8 +2,8 @@ function Intro({ onStart, onDemo }) {
     return (
         <div className="intro">
             <img className="intro-img" src={`${import.meta.env.BASE_URL}ui/intro.png`} alt="" />
+            <img className="intro-logo" src={`${import.meta.env.BASE_URL}ui/logo.png`} alt="Piratskattejakt" />
             <div className="intro-content">
-                <h1>Piratskattejakt</h1>
                 <h2>Fyll skattekisten. Bli en legende på de sju hav.</h2>
 
                 <p>Sett seil på eventyret, øk skatten din og nå målene dine.</p>
@@ -18,7 +18,7 @@ function Intro({ onStart, onDemo }) {
                 <button onClick={onStart}>Start reisen</button>
                 <button className="demo-button" onClick={onDemo}>Last inn demo</button>
                 <p>Prøv en ferdig reise med eksempeldata.</p>
-                <p>Dataene dine lagres kun i nettleseren din. Ingen konto trengs.</p>
+                <p className="intro-info">Dataene dine lagres kun i nettleseren din. Ingen konto trengs.</p>
             </div>
         </div>
     )

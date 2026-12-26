@@ -478,10 +478,10 @@ textarea:focus {
 
 .intro-content {
   position: absolute;
-  left: 10%;
-  top: 13%;
-  width: 63%;
-  height: 70%;
+  left: 11%;
+  top: 27%;
+  width: 68%;
+  height: 80%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -489,16 +489,12 @@ textarea:focus {
   overflow: auto;
   text-align: center;
   color: var(--ink);
-  font-size: 2.6cqw;
-  line-height: 1.2;
-}
-
-.intro-content h1 {
-  font-size: 7.2cqw;
+  font-size: 2.9cqw;
+  line-height: 1.1;
 }
 
 .intro-content h2 {
-  font-size: 3.7cqw;
+  font-size: 4cqw;
 }
 
 .board-form input[type="text"],
@@ -731,6 +727,14 @@ textarea:focus {
 .balance img {
   height: 7cqw;
   width: auto;
+}
+
+.balance img {
+  transition: transform 0.15s ease-out;
+}
+
+.balance:hover img {
+  transform: scale(1.2);
 }
 
 .balance-amount {
@@ -1541,4 +1545,16 @@ label input {
   50% {
     filter: drop-shadow(0 0 12px rgba(255, 215, 0, 1));
   }
+}
+
+.intro-logo {
+  position: absolute;
+  right: 20cqw;
+  top: -2cqw;
+  width: 70cqw;
+  pointer-events: none;
+}
+
+.intro-info {
+  font-size: 2.2cqw;
 }
