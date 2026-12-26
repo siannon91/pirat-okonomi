@@ -1120,3 +1120,10 @@ progress::-moz-progress-bar {
   gap: 12px;
   margin-top: 12px;
 }
+
+.stall-front .asterisk {
+  color: #c1121f;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1;
+}

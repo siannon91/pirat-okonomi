@@ -69,7 +69,8 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
             : `Igjen til det store byttet: ${(goal - totalSavings).toFixed(2)}`
     }
 
-    const goalHint = goalText.endsWith('*') ? 'Bekreftes ved månedens slutt' : ''
+    const needsConfirm = goalText.endsWith('*')
+    const goalHint = needsConfirm ? 'Bekreftes ved månedens slutt' : ''
 
     return (
         <section>
@@ -120,7 +121,8 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                         </div>
                     </div>
                     <p title={goalHint}>
-                        {goalText}
+                        {needsConfirm ? goalText.slice(0, -1) : goalText}
+                        {needsConfirm && <span className="asterisk">*</span>}
                     </p>
 
                     {monthGoal !== null && (
