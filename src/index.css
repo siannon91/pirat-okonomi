@@ -1419,3 +1419,46 @@ label input {
 .onbuttons {
   margin-top: 4cqw;
 }
+
+.clear-button {
+  position: fixed;
+  right: 2px;
+  bottom: 2px;
+  z-index: 20;
+  font-family: "Testo";
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  background-color: var(--wood-dark);
+  border: 2px solid var(--wood);
+  border-radius: 4px;
+  color: var(--parchment);
+}
+
+.clear-button:hover {
+  background-color: #8a1c1c;
+  border-color: var(--gold);
+}
+
+.app {
+  position: relative;
+}
+
+.wheel {
+  position: absolute;
+  right: -13cqw;
+  top: -20cqw;
+  height: auto;
+  width: 35cqw;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.wheel:hover {
+  animation: wheel-spin 1s linear infinite;
+}
+
+@keyframes wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

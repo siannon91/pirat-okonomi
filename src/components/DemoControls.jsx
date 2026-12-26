@@ -1,4 +1,9 @@
 function DemoControls({ today, onAdvanceDay, onNextMonth, onReset, onClearAll, isDemo }) {
+
+    if (!isDemo) {
+        return <button type="button" className="clear-button" onClick={onClearAll}>Slett alt</button>
+    }
+
     return (
         <footer className="demo-bar">
             <small>Demo: {today}</small>

@@ -398,6 +398,7 @@ function App() {
       <div className="area-logbook">
         <div className="log-frame">
           <img className="log-img" src={`${import.meta.env.BASE_URL}ui/log.png`} alt="" />
+          <img className="wheel" src={`${import.meta.env.BASE_URL}ui/ruder.png`} alt="" />
           <div className="log-content">
             <Logbook
               entries={logbookEntries}
@@ -407,6 +408,7 @@ function App() {
           </div>
         </div>
       </div>
+
       <DemoControls
         today={today}
         onAdvanceDay={handleAdvanceDay}
