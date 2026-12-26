@@ -301,7 +301,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                 <button
                     type="button"
                     className="forecast-button"
-                    title="Prognose for månedens slutt"
+                    data-hint="Prognose for månedens slutt"
                     onClick={() => setForecastOpen(true)}
                 >
                     <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-spyglass.png`} alt="Prognose" />

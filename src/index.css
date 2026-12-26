@@ -1132,3 +1132,14 @@ progress::-moz-progress-bar {
   font-weight: bold;
   line-height: 1;
 }
+
+.hint-bubble {
+  z-index: 60;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.hint-bubble span {
+  margin-top: 0;
+}
