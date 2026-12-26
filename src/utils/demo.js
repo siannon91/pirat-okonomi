@@ -1,45 +1,57 @@
+import { getToday } from './dates'
+
 export function createDemoData() {
     const profile = {
         nickname: 'Demo-pirat',
-        goal: 13000,
-        startCard: 2000,
-        startCash: 300,
-        startGems: 1000,
+        goal: 65000,
+        startCard: 20000,
+        startCash: 1000,
+        startGems: 10000,
     }
     const months = []
     const movements = []
     let nextId = 1
 
+    const today = getToday()
+    const year = Number(today.slice(0, 4))
+    const monthIndex = Number(today.slice(5, 7)) - 1
+
+    const items = [
+        { type: 'income', day: 1, amount: 35000, description: 'Lønn', recurring: true },
+        { type: 'expense', day: 3, amount: 900, description: 'Kollektivtransport', recurring: true },
+        { type: 'expense', day: 5, amount: 12000, description: 'Husleie', recurring: true },
+        { type: 'expense', day: 8, amount: 1200, description: 'Strøm', recurring: true },
+        { type: 'expense', day: 10, amount: 6500, description: 'Mat', recurring: false },
+        { type: 'expense', day: 12, amount: 800, description: 'Mobil og internett', recurring: true },
+        { type: 'expense', day: 15, amount: 4000, description: 'Fritid og restaurant', recurring: false },
+        { type: 'expense', day: 20, amount: 4600, description: 'Klær og diverse', recurring: false },
+    ]
+
     for (let number = 1; number <= 12; number++) {
-        const monthId = `2026-${String(number).padStart(2, '0')}`
+        const date = new Date(year, monthIndex + number - 12, 1)
+        const monthId = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
         const closed = number <= 11
 
-        const month = { id: monthId, goal: 1000, status: closed ? 'closed' : 'open' }
+        const month = { id: monthId, goal: 5000, status: closed ? 'closed' : 'open' }
         if (closed) {
-            month.savings = 1000
+            month.savings = 5000
             month.reached = true
             month.resultSeen = true
-            month.totalSavings = number * 1000
+            month.totalSavings = number * 5000
         }
         months.push(month)
 
-        movements.push({
-            id: nextId++, type: 'income', account: 'card', toAccount: null, theme: '',
-            recurring: true, date: `${monthId}-01`, amount: 3000, description: 'Lønn',
-        })
-        movements.push({
-            id: nextId++, type: 'expense', account: 'card', toAccount: null, theme: '',
-            recurring: true, date: `${monthId}-05`, amount: 1500, description: 'Husleie',
-        })
-        if (closed) {
+        for (const item of items) {
             movements.push({
-                id: nextId++, type: 'expense', account: 'card', toAccount: null, theme: '',
-                recurring: false, date: `${monthId}-10`, amount: 500, description: 'Mat',
+                id: nextId++, type: item.type, account: 'card', toAccount: null, theme: '',
+                recurring: item.recurring, date: `${monthId}-${String(item.day).padStart(2, '0')}`,
+                amount: item.amount, description: item.description,
             })
         }
+
     }
 
-    return { profile, months, movements, simDate: '2026-12-05' }
+    return { profile, months, movements, simDate: today }
 }
 
 const STORAGE_KEYS = [
