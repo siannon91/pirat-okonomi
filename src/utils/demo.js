@@ -18,14 +18,14 @@ export function createDemoData() {
     const closedMonths = 11 // per cambiare livello al pirata nella demo
 
     const items = [
-        { type: 'income', day: 1, amount: 35000, description: 'Lønn', recurring: true },
+        { type: 'income', day: 1, amount: 35000, description: 'Lønn', recurring: true, theme: 'merchant' },
         { type: 'expense', day: 3, amount: 900, description: 'Kollektivtransport', recurring: true },
-        { type: 'expense', day: 5, amount: 12000, description: 'Husleie', recurring: true },
-        { type: 'expense', day: 8, amount: 1200, description: 'Strøm', recurring: true },
-        { type: 'expense', day: 10, amount: 6500, description: 'Mat', recurring: false },
+        { type: 'expense', day: 5, amount: 12000, description: 'Husleie', recurring: true, theme: 'navy-ship' },
+        { type: 'expense', day: 8, amount: 1200, description: 'Strøm', recurring: true, theme: 'ghost-ship' },
+        { type: 'expense', day: 10, amount: 6500, description: 'Mat', recurring: false, theme: 'tavern' },
         { type: 'expense', day: 12, amount: 800, description: 'Mobil og internett', recurring: true },
-        { type: 'expense', day: 15, amount: 4000, description: 'Fritid og restaurant', recurring: false },
-        { type: 'expense', day: 20, amount: 4600, description: 'Klær og diverse', recurring: false },
+        { type: 'expense', day: 15, amount: 4000, description: 'Fritid og restaurant', recurring: false, theme: 'sirens' },
+        { type: 'expense', day: 20, amount: 4600, description: 'Klær og diverse', recurring: false, theme: 'kraken' },
     ]
 
     for (let number = 1; number <= closedMonths + 1; number++) {
@@ -44,10 +44,23 @@ export function createDemoData() {
 
         for (const item of items) {
             movements.push({
-                id: nextId++, type: item.type, account: 'card', toAccount: null, theme: '',
+                id: nextId++, type: item.type, account: 'card', toAccount: null, theme: item.theme || '',
                 recurring: item.recurring, date: `${monthId}-${String(item.day).padStart(2, '0')}`,
                 amount: item.amount, description: item.description,
             })
+        }
+        if (!closed) {
+            const extras = [
+                { day: 18, amount: 1500, description: 'Bonus', theme: 'treasure-island' },
+                { day: 22, amount: 800, description: 'Salg på nett', theme: 'parrot' },
+            ]
+            for (const extra of extras) {
+                movements.push({
+                    id: nextId++, type: 'income', account: 'card', toAccount: null, theme: extra.theme,
+                    recurring: false, date: `${monthId}-${String(extra.day).padStart(2, '0')}`,
+                    amount: extra.amount, description: extra.description,
+                })
+            }
         }
 
     }
