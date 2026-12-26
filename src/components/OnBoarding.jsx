@@ -80,13 +80,13 @@ function Onboarding({ onDone, onBack }) {
                         id="startCard"
                         type="number"
                         step="0.01"
-                        placeholder="Penger på bankkort"
+                        placeholder="Hovedkontoen din"
                         aria-describedby="startCard-hint"
                         value={startCard}
                         onChange={(event) => setStartCard(event.target.value)}
                     />
                     <small id="startCard-hint" className="hint">
-                        Det du har på bankkortet akkurat nå.
+                        Hovedkontoen din, den du bruker til vanlige utgifter. Skriv saldoen du har akkurat nå.
                     </small>
                 </div>
 
@@ -97,13 +97,13 @@ function Onboarding({ onDone, onBack }) {
                         type="number"
                         min="0"
                         step="0.01"
-                        placeholder="Kontanter"
+                        placeholder="Kontanter eller andre kontoer"
                         aria-describedby="startCash-hint"
                         value={startCash}
                         onChange={(event) => setStartCash(event.target.value)}
                     />
                     <small id="startCash-hint" className="hint">
-                        Kontantene du har på deg akkurat nå.
+                        Kontantene dine eller en annen konto du vil holde styr på. Kan stå tomt.
                     </small>
                 </div>
 
@@ -114,13 +114,13 @@ function Onboarding({ onDone, onBack }) {
                         type="number"
                         min="0"
                         step="0.01"
-                        placeholder="Nødfondet"
+                        placeholder="Nødfondet eller andre kontoer"
                         aria-describedby="startGems-hint"
                         value={startGems}
                         onChange={(event) => setStartGems(event.target.value)}
                     />
                     <small id="startGems-hint" className="hint">
-                        Penger du har satt til side til nødstilfeller. Kan stå tomt.
+                        Penger du vil ha til side, for eksempel et nødfond eller en annen konto. Kan stå tomt.
                     </small>
                 </div>
                 <div className="form-buttons onbuttons">

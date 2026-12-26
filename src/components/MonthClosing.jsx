@@ -30,7 +30,7 @@ function MonthClosing({ monthId, expected, monthMovements, onConfirm }) {
         })
     }
 
-    const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
+    const accountNames = { card: 'Dobloner', cash: 'Gullbarrer', gems: 'Edelstener' }
 
     function getSign(movement) {
         if (movement.type === 'income') return '+'

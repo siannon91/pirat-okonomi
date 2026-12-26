@@ -7,7 +7,7 @@ function Intro({ onStart, onDemo }) {
                 <h2>Fyll skattekisten. Bli en legende på de sju hav.</h2>
 
                 <p>Sett seil på eventyret, øk skatten din og nå målene dine.</p>
-                <p>Hold oversikt over skattekisten din: dobloner (penger i banken), gullbarrer (kontanter) og edelstener (andre kontoer eller nødfond).</p>
+                <p>Hold oversikt over skattekisten din: dobloner (hovedkontoen din, for eksempel penger i banken), gullbarrer (kontanter eller andre kontoer) og edelstener (nødfond eller andre kontoer).</p>
                 <p>Sett målet for hver måned, og det store byttet du drømmer om å nå over flere måneder.</p>
                 <p>Før inn inntekter og utgifter, stig i grad og se skipet og berømmelsen din vokse.</p>
                 <p>Hver måned gjør du opp status og justerer kursen.</p>

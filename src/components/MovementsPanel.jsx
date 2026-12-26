@@ -26,7 +26,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
         setDate(today)
     }, [today])
 
-    const accountNames = { card: 'Kort', cash: 'Kontanter', gems: 'Edelstener' }
+    const accountNames = { card: 'Dobloner', cash: 'Gullbarrer', gems: 'Edelstener' }
 
     const accountIcons = { card: 'icon-card.png', cash: 'icon-cash.png', gems: 'icon-gems.png' }
 
@@ -150,8 +150,8 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                         </select>
                     ) : (
                         <select value={account} onChange={(event) => setAccount(event.target.value)}>
-                            <option value="card">Dobloner (Kort)</option>
-                            <option value="cash">Gullbarrer (Kontanter)</option>
+                            <option value="card">Dobloner</option>
+                            <option value="cash">Gullbarrer</option>
                         </select>
                     )}
 
