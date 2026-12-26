@@ -55,19 +55,21 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
         if (!freeGoal) {
             goalText = 'Du er en legende! Alle skattene er funnet.'
         } else if (totalSavings >= freeGoal) {
-            goalText = 'Ny skattejakt er nådd (bekreftes ved månedens slutt)'
+            goalText = 'Ny skattejakt er nådd*'
         } else {
             goalText = `Igjen til ny skattejakt: ${(freeGoal - totalSavings).toFixed(2)}`
         }
     } else if (jollyGoal) {
         goalText = totalSavings >= jollyGoal
-            ? 'Jolly Roger-skatten er nådd (bekreftes ved månedens slutt)'
+            ? 'Jolly Roger-skatten er nådd*'
             : `Igjen til Jolly Roger-skatten: ${(jollyGoal - totalSavings).toFixed(2)}`
     } else {
         goalText = totalSavings >= goal
-            ? 'Det store byttet er nådd (bekreftes ved månedens slutt)'
+            ? 'Det store byttet er nådd*'
             : `Igjen til det store byttet: ${(goal - totalSavings).toFixed(2)}`
     }
+
+    const goalHint = goalText.endsWith('*') ? 'Bekreftes ved månedens slutt' : ''
 
     return (
         <section>
@@ -117,7 +119,7 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                             <span className="balance-name">Edelstener</span>
                         </div>
                     </div>
-                    <p>
+                    <p title={goalHint}>
                         {goalText}
                     </p>
 
