@@ -18,6 +18,7 @@ import { getRecurringItems } from './utils/recurring'
 import { saveDemoData, clearAllData } from './utils/demo'
 import Intro from './components/Intro'
 import FinalScreen from './components/FinalScreen'
+import { useConfirm } from './components/ConfirmProvider'
 
 function App() {
   const [started, setStarted] = useState(false)
@@ -38,6 +39,7 @@ function App() {
   })
   const [selectedDate, setSelectedDate] = useState(null)
   const [scene, setScene] = useState(null)
+  const confirm = useConfirm()
 
   useEffect(() => {
     if (!scene) return
@@ -272,8 +274,8 @@ function App() {
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
   }
 
-  function handleClearAll() {
-    if (isDemo || window.confirm('Er du sikker på at du vil slette alt?')) {
+  async function handleClearAll() {
+    if (isDemo || await confirm('Er du sikker på at du vil slette alt? Dette kan ikke angres.')) {
       clearAllData()
     }
   }

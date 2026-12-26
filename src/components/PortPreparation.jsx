@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useConfirm } from './ConfirmProvider'
 
 function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, canSetFree = false, canEditGoal = false, bigGoal = 0, savedSoFar = 0, onConfirm }) {
     const [goal, setGoal] = useState('')
@@ -9,6 +10,8 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
     const [freeError, setFreeError] = useState('')
     const [newBigGoal, setNewBigGoal] = useState(String(bigGoal))
     const [goalError, setGoalError] = useState('')
+    const confirm = useConfirm()
+    
 
     function handleChangeItem(id, field, value) {
         setItems(items.map((item) => (item.id === id ? { ...item, [field]: value } : item)))
@@ -18,7 +21,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
         setItems(items.filter((item) => item.id !== id))
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault()
         setGoalError('')
         setJollyError('')
@@ -36,7 +39,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
             setFreeError('Beløpet må være større enn 0.')
             return
         }
-        if (jolly !== '' && !window.confirm(`Vil du sette seil for å erobre Jolly Roger-skatten og få ${jolly} til?`)) {
+        if (jolly !== '' && !(await confirm(`Vil du sette seil for å erobre Jolly Roger-skatten og få ${jolly} til?`))) {
             return
         }
         onConfirm(

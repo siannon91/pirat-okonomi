@@ -4,6 +4,7 @@ import { getTransferTarget } from '../utils/balances'
 import { getOverdrawError, isMonthClosed } from '../utils/validation'
 import Dialog from './Dialog'
 import { calculateBalance } from '../utils/balances'
+import { useConfirm } from './ConfirmProvider'
 
 function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalances, months }) {
     const [type, setType] = useState('expense')
@@ -19,6 +20,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
     const [selectedId, setSelectedId] = useState(null)
     const [bubble, setBubble] = useState(null)
     const [forecastOpen, setForecastOpen] = useState(false)
+    const confirm = useConfirm()
 
     useEffect(() => {
         setDate(today)
@@ -75,7 +77,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
         setRecurring(movement.recurring === true)
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault()
         setFormError('')
         const cleanDescription = description.trim()
@@ -106,7 +108,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
         }
 
         if (type === 'transfer' && from === 'gems') {
-            const confirmed = window.confirm('Er du sikker på at du vil bruke nødfondet?')
+            const confirmed = await confirm('Er du sikker på at du vil bruke edelstenene dine (annen konto eller nødfond)?')
             if (!confirmed) return
         }
 
