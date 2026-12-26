@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getSceneText, getAuraClass, SHIP_ONLY_TIME, SCENE_TIME } from '../utils/scene'
-
+import Dialog from './Dialog'
 
 function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal, freeGoal, level, nickname, rank, totalSavings, sceneMovement, sceneQueue }) {
     const [index, setIndex] = useState(0)
@@ -8,6 +8,7 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
     const [frame, setFrame] = useState('a')
     const [shipMissing, setShipMissing] = useState(false)
     const [missingTheme, setMissingTheme] = useState('')
+    const [goalOpen, setGoalOpen] = useState(false)
 
     const hasManualScene = sceneMovement !== null
     const queueLength = sceneQueue.length
@@ -70,7 +71,8 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
     }
 
     const needsConfirm = goalText.endsWith('*')
-    const goalHint = needsConfirm ? 'Bekreftes ved månedens slutt' : ''
+    const goalTarget = level === 14 ? freeGoal : jollyGoal || goal
+    const goalTitle = level === 14 ? 'Ny skattejakt' : jollyGoal ? 'Jolly Roger-skatten' : 'Det store byttet'
 
     return (
         <section>
@@ -120,10 +122,6 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                             <span className="balance-name">Edelstener</span>
                         </div>
                     </div>
-                    <p data-hint={goalHint}>
-                        {needsConfirm ? goalText.slice(0, -1) : goalText}
-                        {needsConfirm && <span className="asterisk">*</span>}
-                    </p>
 
                     {monthGoal !== null && (
                         <div>
@@ -132,7 +130,31 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                         </div>
                     )}
                 </div>
+                <button
+                    type="button"
+                    className="treasure-button"
+                    data-hint="Sjekk hvor mye som mangler til skatten"
+                    onClick={() => setGoalOpen(true)}
+                >
+                    <img className="chest-closed" src={`${import.meta.env.BASE_URL}ui/chest-closed.png`} alt="Skatten" />
+                    <img className="chest-open" src={`${import.meta.env.BASE_URL}ui/chest-open.png`} alt="" />
+                </button>
             </div>
+            {goalOpen && (
+                <Dialog title={goalTitle} onClose={() => setGoalOpen(false)}>
+                    <p className="dialog-text">
+                        {needsConfirm ? goalText.slice(0, -1) : goalText}
+                        {needsConfirm && <span className="asterisk">*</span>}
+                    </p>
+                    {goalTarget && (
+                        <p className="dialog-text">Spart så langt: {totalSavings.toFixed(2)} av {goalTarget.toFixed(2)}</p>
+                    )}
+                    {needsConfirm && <p className="dialog-note">Bekreftes ved månedens slutt</p>}
+                    <div className="dialog-buttons">
+                        <button type="button" onClick={() => setGoalOpen(false)}>Lukk</button>
+                    </div>
+                </Dialog>
+            )}
         </section>
     )
 }

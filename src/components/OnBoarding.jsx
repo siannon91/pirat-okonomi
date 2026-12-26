@@ -39,7 +39,6 @@ function Onboarding({ onDone, onBack }) {
                             aria-pressed={gender === id}
                         >
                             <img src={`${import.meta.env.BASE_URL}avatars/${id}/avatar-00.png`} alt="" />
-                            <span>{label}</span>
                         </button>
                     ))}
                 </div>

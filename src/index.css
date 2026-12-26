@@ -725,6 +725,7 @@ textarea:focus {
   border: 2px solid var(--wood-dark);
   border-radius: 3px;
   padding: 1cqw;
+  margin-bottom: 1.5cqw;
 }
 
 .balance img {
@@ -1470,4 +1471,58 @@ label input {
 
 .dialog-buttons button {
   font-size: 1.3rem;
+}
+
+.stall .treasure-button,
+.stall .treasure-button:hover {
+  position: absolute;
+  right: -17%;
+  bottom: -2%;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.treasure-button img {
+  display: block;
+  width: 30cqw;
+  height: auto;
+}
+
+.treasure-button .chest-open {
+  display: none;
+}
+
+.treasure-button:hover .chest-open {
+  display: block;
+  animation: chest-grow 0.25s ease-out forwards;
+}
+
+.treasure-button:hover .chest-closed {
+  display: none;
+}
+
+.treasure-button img {
+  transform-origin: bottom center;
+}
+
+@keyframes chest-grow {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.dialog .asterisk {
+  color: #c1121f;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.dialog-text {
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
