@@ -15,6 +15,7 @@ export function createDemoData() {
     const today = getToday()
     const year = Number(today.slice(0, 4))
     const monthIndex = Number(today.slice(5, 7)) - 1
+    const closedMonths = 11 // per cambiare livello al pirata nella demo
 
     const items = [
         { type: 'income', day: 1, amount: 35000, description: 'Lønn', recurring: true },
@@ -27,10 +28,10 @@ export function createDemoData() {
         { type: 'expense', day: 20, amount: 4600, description: 'Klær og diverse', recurring: false },
     ]
 
-    for (let number = 1; number <= 12; number++) {
-        const date = new Date(year, monthIndex + number - 12, 1)
+    for (let number = 1; number <= closedMonths + 1; number++) {
+        const date = new Date(year, monthIndex + number - (closedMonths + 1), 1)
         const monthId = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
-        const closed = number <= 11
+        const closed = number <= closedMonths
 
         const month = { id: monthId, goal: 5000, status: closed ? 'closed' : 'open' }
         if (closed) {
