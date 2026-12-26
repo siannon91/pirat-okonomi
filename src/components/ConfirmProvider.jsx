@@ -22,7 +22,7 @@ export function ConfirmProvider({ children }) {
             {children}
             {request && (
                 <Dialog title="Bekreft" onClose={() => answer(false)}>
-                    <p>{request.message}</p>
+                    <p className="dialog-message">{request.message}</p>
                     <div className="dialog-buttons">
                         <button type="button" onClick={() => answer(true)}>Ja</button>
                         <button type="button" onClick={() => answer(false)}>Nei</button>
