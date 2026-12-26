@@ -94,7 +94,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
                 {canSetJolly && (
                     <div>
                         <label>
-                            <p>I skattekisten din ligger det {savedSoFar}. Vil du sikte høyere og nå et nytt mål? (valgfritt)</p>
+                            <p>I skattekisten din ligger det {savedSoFar}. Vil du sikte høyere og nå et nytt mål? Skriv hvor mye mer du vil spare. (valgfritt)</p>
                             <input
                                 type="number"
                                 value={jolly}
