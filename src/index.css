@@ -1027,16 +1027,16 @@ progress::-moz-progress-bar {
 .board .forecast-button,
 .board .forecast-button:hover {
   position: absolute;
-  right: 12%;
-  bottom: 3%;
+  right: 4%;
+  bottom: 5%;
   padding: 0;
   background: none;
   border: none;
 }
 
 .forecast-button .icon {
-  width: 9cqw;
-  height: 9cqw;
+  width: 25cqw;
+  height: 13cqw;
 }
 
 .forecast-button:hover .icon {
@@ -1110,4 +1110,11 @@ progress::-moz-progress-bar {
   to {
     transform: scale(1.15);
   }
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
 }
