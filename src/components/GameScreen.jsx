@@ -132,7 +132,7 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                 </div>
                 <button
                     type="button"
-                    className="treasure-button"
+                    className={needsConfirm ? 'treasure-button treasure-reached' : 'treasure-button'}
                     data-hint="Sjekk hvor mye som mangler til skatten"
                     onClick={() => setGoalOpen(true)}
                 >
