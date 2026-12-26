@@ -1143,3 +1143,32 @@ progress::-moz-progress-bar {
 .hint-bubble span {
   margin-top: 0;
 }
+
+.gender-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gender-option,
+.gender-option:hover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background-color: var(--parchment-dark);
+  border: 3px solid var(--wood);
+  color: var(--ink);
+}
+
+.gender-option img {
+  height: 90px;
+  width: auto;
+}
+
+.gender-option.gender-on {
+  background-color: var(--parchment);
+  border-color: var(--gold);
+}

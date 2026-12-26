@@ -6,6 +6,7 @@ function Onboarding({ onDone, onBack }) {
     const [startCard, setStartCard] = useState('')
     const [startCash, setStartCash] = useState('')
     const [startGems, setStartGems] = useState('')
+    const [gender, setGender] = useState('male')
 
     function handleSubmit(event) {
         event.preventDefault()
@@ -17,12 +18,29 @@ function Onboarding({ onDone, onBack }) {
             startCard: Number(startCard),
             startCash: Number(startCash),
             startGems: Number(startGems),
+            gender: gender,
         })
     }
 
     return (
-        <form  className="screen" onSubmit={handleSubmit}>
+        <form className="screen" onSubmit={handleSubmit}>
             <h1>Velkommen, pirat!</h1>
+
+            <div className="gender-choice">
+                <p>Velg karakter</p>
+                {[['female', 'Kvinne'], ['male', 'Mann']].map(([id, label]) => (
+                    <button
+                        key={id}
+                        type="button"
+                        className={gender === id ? 'gender-option gender-on' : 'gender-option'}
+                        onClick={() => setGender(id)}
+                        aria-pressed={gender === id}
+                    >
+                        <img src={`${import.meta.env.BASE_URL}avatars/${id}/avatar-00.png`} alt="" />
+                        <span>{label}</span>
+                    </button>
+                ))}
+            </div>
 
             <div className="field">
                 <label htmlFor="nickname">Velg piratnavnet ditt</label>

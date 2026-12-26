@@ -79,6 +79,7 @@ function App() {
       startCard: data.startCard,
       startCash: data.startCash,
       startGems: data.startGems,
+      gender: data.gender,
     }
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(newProfile))
     setProfile(newProfile)
@@ -376,7 +377,7 @@ function App() {
         <div className={level === 14 ? 'avatar-frame avatar-legend' : 'avatar-frame'}>
           <img
             className="avatar-photo"
-            src={`${import.meta.env.BASE_URL}avatars/avatar-${String(level).padStart(2, '0')}.png`}
+            src={`${import.meta.env.BASE_URL}avatars/${profile.gender || 'male'}/avatar-${String(level).padStart(2, '0')}.png`}
             alt={`Avatar, nivå ${level}`}
           />
           {level !== 14 && <img className="avatar-rope" src={`${import.meta.env.BASE_URL}ui/rope-frame.png`} alt="" />}
