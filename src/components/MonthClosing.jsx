@@ -1,9 +1,21 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 function MonthClosing({ monthId, expected, monthMovements, onConfirm }) {
     const [realCard, setRealCard] = useState('')
     const [realCash, setRealCash] = useState('')
     const [realGems, setRealGems] = useState('')
+    const [showList, setShowList] = useState(false)
+    const listRef = useRef(null)
+
+    useEffect(() => {
+        function handleClick(event) {
+            if (listRef.current && !listRef.current.contains(event.target)) {
+                setShowList(false)
+            }
+        }
+        document.addEventListener('mousedown', handleClick)
+        return () => document.removeEventListener('mousedown', handleClick)
+    }, [])
 
     function pickValue(text, fallback) {
         return text === '' ? fallback : Number(text)
@@ -35,21 +47,27 @@ function MonthClosing({ monthId, expected, monthMovements, onConfirm }) {
     const saved = income - expenses
 
     return (
-        <form  className="screen" onSubmit={handleSubmit}>
+        <form className="screen" onSubmit={handleSubmit}>
             <h1>Månedens slutt</h1>
             <p>Måned: {monthId}</p>
-            <h2>Oppsummering</h2>
-            {monthMovements.length === 0 ? (
-                <p>Ingen inntekter eller utgifter denne måneden.</p>
-            ) : (
-                <ul>
-                    {monthMovements.map((movement) => (
-                        <li key={movement.id}>
-                            {movement.date} {getSign(movement)}{movement.amount} {accountNames[movement.account]} {movement.description}
-                        </li>
-                    ))}
-                </ul>
+            <div className="dropdown" ref={listRef}>
+            <button type="button" className="link-button" onClick={() => setShowList(!showList)}>
+                {showList ? 'Skjul oppsummering' : 'Se oppsummering'}
+            </button>
+            {showList && (
+                monthMovements.length === 0 ? (
+                    <p className="dropdown-panel">Ingen inntekter eller utgifter denne måneden.</p>
+                ) : (
+                    <ul className="dropdown-panel">
+                        {monthMovements.map((movement) => (
+                            <li key={movement.id}>
+                                {movement.date} {getSign(movement)}{movement.amount} {accountNames[movement.account]} {movement.description}
+                            </li>
+                        ))}
+                    </ul>
+                )
             )}
+            </div>
             <p>Inntekter: {income.toFixed(2)}</p>
             <p>Utgifter: {expenses.toFixed(2)}</p>
             <p>Spart: {saved.toFixed(2)}</p>
