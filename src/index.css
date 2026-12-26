@@ -463,7 +463,7 @@ textarea:focus {
   position: relative;
   container-type: inline-size;
   width: min(100%, 80vh);
-  margin: 16px auto;
+  margin: 14px auto;
   aspect-ratio: 747 / 891;
 }
 
@@ -479,26 +479,26 @@ textarea:focus {
 .intro-content {
   position: absolute;
   left: 10%;
-  top: 15%;
-  width: 64%;
-  height: 66%;
+  top: 13%;
+  width: 63%;
+  height: 67%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.4cqw;
+  gap: 1cqw;
   overflow: auto;
   text-align: center;
   color: var(--ink);
-  font-size: 2.1cqw;
-  line-height: 1.3;
+  font-size: 2.6cqw;
+  line-height: 1.12;
 }
 
 .intro-content h1 {
-  font-size: 5cqw;
+  font-size: 7cqw;
 }
 
 .intro-content h2 {
-  font-size: 3cqw;
+  font-size: 3.5cqw;
 }
 
 .board-form input[type="text"],
@@ -1034,16 +1034,16 @@ progress::-moz-progress-bar {
 .board .forecast-button,
 .board .forecast-button:hover {
   position: absolute;
-  right: 4%;
-  bottom: 5%;
+  right: 0%;
+  bottom: 2%;
   padding: 0;
   background: none;
   border: none;
 }
 
 .forecast-button .icon {
-  width: 25cqw;
-  height: 13cqw;
+  width: 38cqw;
+  height: 17cqw;
 }
 
 .forecast-button:hover .icon {
@@ -1080,13 +1080,13 @@ progress::-moz-progress-bar {
 
 .intro-content .demo-button {
   font-family: "Testo";
-  font-size: 2cqw;
-  padding: 0.4cqw 1.6cqw;
+  font-size: 2.2cqw;
+  padding: 0.6cqw 1.6cqw;
   background-color: var(--wood-dark);
   border: 2px solid var(--wood);
   border-radius: 4px;
   color: var(--parchment);
-  margin-top: 3cqw;
+  margin-top: 1cqw;
 }
 
 .intro-content .demo-button:hover {
