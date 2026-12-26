@@ -120,7 +120,7 @@ function GameScreen({ card, cash, gems, monthGoal, monthSavings, goal, jollyGoal
                             <span className="balance-name">Edelstener</span>
                         </div>
                     </div>
-                    <p title={goalHint}>
+                    <p data-hint={goalHint}>
                         {needsConfirm ? goalText.slice(0, -1) : goalText}
                         {needsConfirm && <span className="asterisk">*</span>}
                     </p>

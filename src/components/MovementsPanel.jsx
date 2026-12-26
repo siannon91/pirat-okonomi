@@ -193,7 +193,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                         type="button"
                         className={`pin-button ${recurring ? 'pin-on' : ''}`}
                         onClick={() => setRecurring(!recurring)}
-                        title="Gjentas hver måned"
+                        data-hint="Gjentas hver måned"
                         aria-label="Gjentas hver måned"
                         aria-pressed={recurring}
                     >
@@ -268,7 +268,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                 <div className="entry-icons">
                                     {movement.recurring && (
                                         <>
-                                            <span role="img" aria-label="Gjentas hver måned" title="Gjentas hver måned">
+                                            <span role="img" aria-label="Gjentas hver måned" data-hint="Gjentas hver måned">
                                                 <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-pin.png`} alt="pin" />
                                             </span>{' '}
                                         </>
@@ -279,7 +279,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                             <button
                                                 type="button"
                                                 onClick={() => handleStartEdit(movement)}
-                                                title="Rediger"
+                                                data-hint="Rediger"
                                                 aria-label="Rediger"
                                             >
                                                 <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-quill.png`} alt="fjær" />
@@ -287,7 +287,7 @@ function MovementsPanel({ movements, onAdd, onEdit, onDelete, today, startBalanc
                                             <button
                                                 type="button"
                                                 onClick={() => onDelete(movement.id)}
-                                                title="Slett"
+                                                data-hint="Slett"
                                                 aria-label="Slett"
                                             >
                                                 <img className="icon" src={`${import.meta.env.BASE_URL}ui/icon-x.png`} alt="X" />

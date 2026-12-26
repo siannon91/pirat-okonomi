@@ -147,7 +147,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
                                 <button
                                     type="button"
                                     onClick={() => handleRemoveItem(item.id)}
-                                    title="Fjern"
+                                    data-hint="Fjern"
                                     aria-label="Fjern"
                                 >
                                     ✘
