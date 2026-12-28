@@ -751,7 +751,7 @@ textarea:focus {
 .map-frame {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 49vh);
+  width: min(100%, 45vh);
   margin: -1vh auto 0;
   aspect-ratio: 570 / 446;
 }
@@ -809,20 +809,20 @@ textarea:focus {
 .map-content .day,
 .map-content .day:hover {
   position: relative;
-  height: 6.8cqw;
+  height: 7cqw;
   padding: 0;
   background: none;
   border: none;
   outline: none;
   color: var(--ink);
-  font-size: 7.6cqw;
+  font-size: 8cqw;
   line-height: 1;
 }
 
 .map-content .day-grid {
   gap: 0.5cqw;
   width: 92%;
-  margin: 1cqw auto;
+  margin: 2.5cqw auto;
 }
 
 .map-content .day span {
@@ -835,7 +835,7 @@ textarea:focus {
   position: absolute;
   left: 25%;
   right: 25%;
-  top: 50%;
+  top: 60%;
   height: 0.4cqw;
   background-color: var(--ink);
   opacity: 0.7;
@@ -859,17 +859,17 @@ textarea:focus {
 .map-content .day-selected::before {
   content: "";
   position: absolute;
-  top: 58%;
+  top: 65%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 7.4cqw;
-  height: 7.4cqw;
+  width: 7.6cqw;
+  height: 7.6cqw;
   border: 0.5cqw solid var(--ink);
   border-radius: 50%;
 }
 
 .map-content h2 {
-  font-size: 8cqw;
+  font-size: 8.5cqw;
 }
 
 .map-content p {

@@ -1,7 +1,7 @@
 function getSign(type) {
     if (type === 'expense') return '-'
     if (type === 'income') return '+'
-    return '⇄'
+    return '⇄ '
 }
 
 function Logbook({ entries, selectedDate, onSelectEntry }) {
