@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import MusicPlayer from './components/MusicPlayer'
 
 function HintLayer() {
     const [hint, setHint] = useState(null)
