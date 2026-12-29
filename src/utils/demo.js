@@ -75,7 +75,20 @@ const STORAGE_KEYS = [
     'pirat-okonomi-sim-date',
 ]
 
+const BACKUP_KEY = 'pirat-okonomi-backup'
+
+function saveBackup() {
+    if (localStorage.getItem('pirat-okonomi-demo') === 'true') return
+    if (!localStorage.getItem('pirat-okonomi-profile')) return
+    const backup = {}
+    for (const key of STORAGE_KEYS) {
+        backup[key] = localStorage.getItem(key)
+    }
+    localStorage.setItem(BACKUP_KEY, JSON.stringify(backup))
+}
+
 export function saveDemoData() {
+    saveBackup()
     const data = createDemoData()
     localStorage.setItem('pirat-okonomi-profile', JSON.stringify(data.profile))
     localStorage.setItem('pirat-okonomi-movements', JSON.stringify(data.movements))
@@ -88,7 +101,26 @@ export function saveDemoData() {
 export function clearAllData() {
     for (const key of STORAGE_KEYS) {
         localStorage.removeItem(key)
+        localStorage.removeItem(BACKUP_KEY)
     }
     localStorage.removeItem('pirat-okonomi-demo')
+    window.location.reload()
+}
+
+export function hasBackup() {
+    return localStorage.getItem(BACKUP_KEY) !== null
+}
+
+export function restoreBackup() {
+    const backup = JSON.parse(localStorage.getItem(BACKUP_KEY))
+    for (const key of STORAGE_KEYS) {
+        if (backup[key] === null || backup[key] === undefined) {
+            localStorage.removeItem(key)
+        } else {
+            localStorage.setItem(key, backup[key])
+        }
+    }
+    localStorage.removeItem('pirat-okonomi-demo')
+    localStorage.removeItem(BACKUP_KEY)
     window.location.reload()
 }

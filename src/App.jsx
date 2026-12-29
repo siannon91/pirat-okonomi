@@ -15,7 +15,7 @@ import MonthClosing from './components/MonthClosing'
 import { getLevel, getRank } from './utils/rank'
 import MonthResult from './components/MonthResult'
 import { getRecurringItems } from './utils/recurring'
-import { saveDemoData, clearAllData } from './utils/demo'
+import { saveDemoData, clearAllData, hasBackup, restoreBackup } from './utils/demo'
 import Intro from './components/Intro'
 import FinalScreen from './components/FinalScreen'
 import { useConfirm } from './components/ConfirmProvider'
@@ -101,6 +101,10 @@ function App() {
   }
 
   function handleContinue() {
+    if (hasBackup()) {
+      restoreBackup()
+      return
+    }
     setProfile(JSON.parse(localStorage.getItem('pirat-okonomi-profile')))
     setPaused(false)
   }
@@ -297,7 +301,17 @@ function App() {
   }
 
   async function handleClearAll() {
-    if (isDemo || await confirm('Er du sikker på at du vil slette alt? Dette kan ikke angres.')) {
+    if (isDemo) {
+      if (hasBackup()) {
+        setStarted(false)
+        setProfile(null)
+        setPaused(true)
+      } else {
+        clearAllData()
+      }
+      return
+    }
+    if (await confirm('Er du sikker på at du vil slette alt? Dette kan ikke angres.')) {
       clearAllData()
     }
   }
