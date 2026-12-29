@@ -116,8 +116,8 @@ function MonthClosing({ monthId, expected, monthMovements, onConfirm }) {
                     />
                 </div>
 
-                <button type="submit">Bekreft</button>
             </div>
+            <button type="submit">Bekreft</button>
         </form>
     )
 }

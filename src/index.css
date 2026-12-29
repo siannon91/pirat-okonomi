@@ -1292,7 +1292,7 @@ progress::-moz-progress-bar {
   text-align: start;
   color: var(--ink);
   font-size: 2.8cqw;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 
 .seilbutton {
@@ -1320,7 +1320,7 @@ progress::-moz-progress-bar {
 .ledger-screen>button {
   position: absolute;
   left: 50%;
-  bottom: 7%;
+  bottom: -10%;
   transform: translateX(-50%);
 }
 
