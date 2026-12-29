@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
-function Onboarding({ onDone, onBack }) {
-    const [nickname, setNickname] = useState('')
-    const [startCard, setStartCard] = useState('')
-    const [startCash, setStartCash] = useState('')
-    const [startGems, setStartGems] = useState('')
-    const [gender, setGender] = useState('male')
+function Onboarding({ onDone, onBack, initial }) {
+const [nickname, setNickname] = useState(initial?.nickname || '')
+const [startCard, setStartCard] = useState(initial?.startCard ? String(initial.startCard) : '')
+const [startCash, setStartCash] = useState(initial?.startCash ? String(initial.startCash) : '')
+const [startGems, setStartGems] = useState(initial?.startGems ? String(initial.startGems) : '')
+const [gender, setGender] = useState(initial?.gender || 'male')
 
     function handleSubmit(event) {
         event.preventDefault()
