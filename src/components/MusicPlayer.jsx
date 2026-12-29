@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 
 function MusicPlayer() {
     const audioRef = useRef(null)
-    const [volume, setVolume] = useState(() => Number(localStorage.getItem('pirat-okonomi-volume') ?? 0.3))
+    const [volume, setVolume] = useState(() => Number(localStorage.getItem('pirat-okonomi-volume') ?? 0.01))
     const [muted, setMuted] = useState(() => localStorage.getItem('pirat-okonomi-muted') === 'true')
 
     useEffect(() => {
