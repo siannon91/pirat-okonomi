@@ -1,4 +1,4 @@
-function Intro({ onStart, onDemo }) {
+function Intro({ onStart, onDemo, canContinue, onContinue }) {
     return (
         <div className="intro">
             <img className="intro-img" src={`${import.meta.env.BASE_URL}ui/intro.png`} alt="" />
@@ -15,7 +15,9 @@ function Intro({ onStart, onDemo }) {
                 <p>Velg mellom flere temaer for en enda mer levende opplevelse.</p>
                 <p>Start reisen og bli en legendarisk pirat!</p>
 
-                <button onClick={onStart}>Start reisen</button>
+                <button onClick={canContinue ? onContinue : onStart}>
+                    {canContinue ? 'Fortsett reisen' : 'Start reisen'}
+                </button>
                 <button className="demo-button" onClick={onDemo}>Last inn demo</button>
                 <p>Prøv en ferdig reise med eksempeldata.</p>
                 <p className="intro-info">Dataene dine lagres kun i nettleseren din. Ingen konto trengs.</p>

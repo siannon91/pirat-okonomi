@@ -23,6 +23,7 @@ import { useConfirm } from './components/ConfirmProvider'
 function App() {
   const [started, setStarted] = useState(false)
   const [draft, setDraft] = useState(null)
+  const [paused, setPaused] = useState(false)
   const [profile, setProfile] = useState(() => {
     const saved = localStorage.getItem('pirat-okonomi-profile')
     return saved ? JSON.parse(saved) : null
@@ -96,11 +97,17 @@ function App() {
   function handleBackToIntro() {
     setStarted(false)
     setProfile(null)
+    setPaused(true)
+  }
+
+  function handleContinue() {
+    setProfile(JSON.parse(localStorage.getItem('pirat-okonomi-profile')))
+    setPaused(false)
   }
 
   if (!profile) {
     if (!started) {
-      return <Intro onStart={() => setStarted(true)} onDemo={handleLoadDemo} />
+      return <Intro onStart={() => setStarted(true)} onDemo={handleLoadDemo} canContinue={paused} onContinue={handleContinue} />
     }
     return (
       <Onboarding
