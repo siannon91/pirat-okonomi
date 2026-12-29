@@ -93,6 +93,11 @@ function App() {
     setProfile(null)
   }
 
+  function handleBackToIntro() {
+    setStarted(false)
+    setProfile(null)
+  }
+
   if (!profile) {
     if (!started) {
       return <Intro onStart={() => setStarted(true)} onDemo={handleLoadDemo} />
@@ -305,6 +310,7 @@ function App() {
           onNextMonth={handleNextMonth}
           onReset={handleLoadDemo}
           onClearAll={handleClearAll}
+          onBackToIntro={handleBackToIntro}
           isDemo={isDemo}
         />
       </>
@@ -354,6 +360,7 @@ function App() {
           onNextMonth={handleNextMonth}
           onReset={handleLoadDemo}
           onClearAll={handleClearAll}
+          onBackToIntro={handleBackToIntro}
           isDemo={isDemo}
         />
       </>
@@ -435,6 +442,7 @@ function App() {
         onNextMonth={handleNextMonth}
         onReset={handleLoadDemo}
         onClearAll={handleClearAll}
+        onBackToIntro={handleBackToIntro}
         isDemo={isDemo}
       />
     </div>

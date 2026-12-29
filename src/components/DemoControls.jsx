@@ -1,7 +1,12 @@
-function DemoControls({ today, onAdvanceDay, onNextMonth, onReset, onClearAll, isDemo }) {
+function DemoControls({ today, onAdvanceDay, onNextMonth, onReset, onClearAll, onBackToIntro, isDemo }) {
 
     if (!isDemo) {
-        return <button type="button" className="clear-button" onClick={onClearAll}>Slett alt</button>
+        return (
+            <>
+                <button type="button" className="clear-button intro-button" onClick={onBackToIntro}>Tilbake til intro</button>
+                <button type="button" className="clear-button" onClick={onClearAll}>Slett alt</button>
+            </>
+        )
     }
 
     return (
