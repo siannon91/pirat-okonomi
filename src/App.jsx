@@ -22,6 +22,7 @@ import { useConfirm } from './components/ConfirmProvider'
 
 function App() {
   const [started, setStarted] = useState(false)
+  const [draft, setDraft] = useState(null)
   const [profile, setProfile] = useState(() => {
     const saved = localStorage.getItem('pirat-okonomi-profile')
     return saved ? JSON.parse(saved) : null
@@ -85,6 +86,13 @@ function App() {
     setProfile(newProfile)
   }
 
+  function handleBackToOnboarding() {
+    setDraft(profile)
+    localStorage.removeItem('pirat-okonomi-profile')
+    setStarted(true)
+    setProfile(null)
+  }
+
   if (!profile) {
     if (!started) {
       return <Intro onStart={() => setStarted(true)} onDemo={handleLoadDemo} />
@@ -93,6 +101,7 @@ function App() {
       <Onboarding
         onDone={handleOnboardingDone}
         onBack={() => setStarted(false)}
+        initial={draft}
       />
     )
   }
@@ -318,6 +327,17 @@ function App() {
   if (!currentMonth) {
     return (
       <>
+        {months.length === 0 && (
+          <button
+            type="button"
+            className="back-arrow"
+            data-hint="Tilbake"
+            aria-label="Tilbake"
+            onClick={handleBackToOnboarding}
+          >
+            ←
+          </button>
+        )}
         <PortPreparation
           monthId={today.slice(0, 7)}
           recurringItems={recurringItems}

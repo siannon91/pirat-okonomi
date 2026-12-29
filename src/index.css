@@ -1594,3 +1594,12 @@ label input {
   border: none;
   accent-color: var(--gold);
 }
+
+.back-arrow {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  font-size: 2rem;
+  z-index: 10;
+  padding: 0 8px 3px 8px;
+}
