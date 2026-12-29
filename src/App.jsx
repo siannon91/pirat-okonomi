@@ -76,7 +76,7 @@ function App() {
   function handleOnboardingDone(data) {
     const newProfile = {
       nickname: data.nickname,
-      goal: data.goal,
+      goal: 0,
       startCard: data.startCard,
       startCash: data.startCash,
       startGems: data.startGems,
@@ -163,8 +163,8 @@ function App() {
     freeReached: Boolean(profile.freeGoal) && totalAtResult >= profile.freeGoal && totalBefore < profile.freeGoal,
   }
   const savedSoFar = lastMonth ? (lastMonth.totalSavings || 0) : 0
-  const canSetJolly = savedSoFar >= profile.goal && !profile.jollyGoal
-  const canEditGoal = savedSoFar < profile.goal
+  const canSetJolly = profile.goal > 0 && savedSoFar >= profile.goal && !profile.jollyGoal
+  const canEditGoal = !profile.goal || savedSoFar < profile.goal
   const canSetFree = level === 14 && (!profile.freeGoal || savedSoFar >= profile.freeGoal)
   const isDemo = localStorage.getItem('pirat-okonomi-demo') === 'true'
 

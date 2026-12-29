@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 function Onboarding({ onDone, onBack }) {
     const [nickname, setNickname] = useState('')
-    const [goal, setGoal] = useState('')
     const [startCard, setStartCard] = useState('')
     const [startCash, setStartCash] = useState('')
     const [startGems, setStartGems] = useState('')
@@ -11,10 +10,8 @@ function Onboarding({ onDone, onBack }) {
     function handleSubmit(event) {
         event.preventDefault()
         if (nickname.trim() === '') return
-        if (Number(goal) <= 0) return
         onDone({
             nickname: nickname.trim(),
-            goal: Number(goal),
             startCard: Number(startCard),
             startCash: Number(startCash),
             startGems: Number(startGems),
@@ -53,23 +50,6 @@ function Onboarding({ onDone, onBack }) {
                         value={nickname}
                         onChange={(event) => setNickname(event.target.value)}
                     />
-                </div>
-
-                <div className="field">
-                    <label htmlFor="goal">Det store byttet</label>
-                    <input
-                        id="goal"
-                        type="number"
-                        step="0.01"
-                        required
-                        placeholder="Beløp"
-                        aria-describedby="goal-hint"
-                        value={goal}
-                        onChange={(event) => setGoal(event.target.value)}
-                    />
-                    <small id="goal-hint" className="hint">
-                        Hvor mye vil du spare til sammen?
-                    </small>
                 </div>
 
                 <p>Hvor mye har du akkurat nå?</p>

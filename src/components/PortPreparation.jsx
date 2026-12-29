@@ -8,7 +8,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
     const [jollyError, setJollyError] = useState('')
     const [free, setFree] = useState('')
     const [freeError, setFreeError] = useState('')
-    const [newBigGoal, setNewBigGoal] = useState(String(bigGoal))
+    const [newBigGoal, setNewBigGoal] = useState(bigGoal ? String(bigGoal) : '')
     const [goalError, setGoalError] = useState('')
     const confirm = useConfirm()
 
@@ -77,16 +77,21 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
                 </div>
 
                 {canEditGoal && (
-                    <div>
-                        <label>
-                            Det store byttet
-                            <input
-                                type="number"
-                                value={newBigGoal}
-                                onChange={(e) => setNewBigGoal(e.target.value)}
-                            />
-                        </label>
-                        <p>Du kan endre målet til du har nådd det.</p>
+                    <div className="field">
+                        <label htmlFor="bigGoal">Det store byttet</label>
+                        <input
+                            id="bigGoal"
+                            type="number"
+                            step="0.01"
+                            required
+                            placeholder="Beløp"
+                            aria-describedby="bigGoal-hint"
+                            value={newBigGoal}
+                            onChange={(event) => setNewBigGoal(event.target.value)}
+                        />
+                        <small id="bigGoal-hint" className="hint">
+                            Hvor mye vil du spare til sammen? Du kan endre målet til du har nådd det.
+                        </small>
                         {goalError && <p>{goalError}</p>}
                     </div>
                 )}
