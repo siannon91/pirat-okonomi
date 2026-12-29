@@ -165,7 +165,7 @@ function PortPreparation({ monthId, recurringItems = [], canSetJolly = false, ca
                     </div>
                 )}
 
-                <button type="submit">Sett seil</button>
+                <button className="seilbutton" type="submit">Sett seil</button>
             </div>
         </form>
     )
